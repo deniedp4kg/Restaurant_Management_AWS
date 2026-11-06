@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     SecureTable Complete Nuke and Zero-Cost Teardown Script
 .DESCRIPTION
@@ -39,6 +39,14 @@ Print-Header "SECURETABLE: 100% COMPLETE NUKE AND ZERO-COST TEARDOWN"
 # -------------------------------------------------------------------------------------------------
 # 1. SAFETY CONFIRMATION
 # -------------------------------------------------------------------------------------------------
+# [Review 2026-11-05] Hien ro dang xoa tren TAI KHOAN nao truoc khi xac nhan
+if (Get-Command "aws" -ErrorAction SilentlyContinue) {
+    try {
+        $who = aws sts get-caller-identity --query "[Account,Arn]" --output text 2>$null
+        if ($LASTEXITCODE -eq 0 -and $who) { Write-Host "Tai khoan AWS dang dung: $who" -ForegroundColor Magenta }
+    } catch {}
+}
+
 if (-not $Force) {
     Print-Warning "CANH BAO NGHIEP VU: Lenh nay se XOA VINH VIEN TOAN BO TAI NGUYEN tren AWS!"
     Write-Host "Bao gom: 5 bang DynamoDB, Cognito User Pool, API Gateway, S3, CloudFront, WAF." -ForegroundColor Yellow
@@ -59,6 +67,20 @@ try {
     $hasAwsCli = $null -ne (Get-Command "aws" -ErrorAction SilentlyContinue)
     $region = "ap-southeast-1"
 
+    # [Review 2026-11-05] Lay ten bucket/API cua CHINH stack nay tu Terraform output,
+    # tranh xoa nham bucket khac co tien to "securetable-" (vi du bucket luu Terraform state sau nay).
+    $stackBuckets = @()
+    $stackApiId = ""
+    try {
+        $outJson = terraform output -json 2>$null
+        if ($LASTEXITCODE -eq 0 -and $outJson) {
+            $o = $outJson | ConvertFrom-Json
+            $stackBuckets = @($o.frontend_s3_bucket.value, $o.assets_s3_bucket.value, $o.backup_s3_bucket.value) | Where-Object { $_ }
+            if ($o.aws_region.value) { $region = $o.aws_region.value }
+            if ($o.api_gateway_invoke_url.value) { $stackApiId = ([uri]$o.api_gateway_invoke_url.value).Host.Split('.')[0] }
+        }
+    } catch {}
+
     # ---------------------------------------------------------------------------------------------
     # 2. PRE-CLEANUP: DEEP EMPTY ALL S3 BUCKETS (OBJECTS, VERSIONS, MULTIPART)
     # ---------------------------------------------------------------------------------------------
@@ -69,7 +91,13 @@ try {
             $bucketsRaw = aws s3api list-buckets --output json 2>$null
             if ($LASTEXITCODE -eq 0 -and $bucketsRaw) {
                 $allBuckets = ($bucketsRaw | ConvertFrom-Json).Buckets
-                $targetBuckets = @($allBuckets | Where-Object { $_.Name -like "securetable-*" } | ForEach-Object { $_.Name })
+                if ($stackBuckets.Count -gt 0) {
+                    $targetBuckets = @($allBuckets | Where-Object { $stackBuckets -contains $_.Name } | ForEach-Object { $_.Name })
+                } else {
+                    # Khong co state: chi xu ly bucket dung mau ten cua stack (securetable-<loai>-<env>-<hex>)
+                    $targetBuckets = @($allBuckets | Where-Object { $_.Name -match '^securetable-(frontend|assets|backup)-[a-z0-9]+-[0-9a-f]{8}$' } | ForEach-Object { $_.Name })
+                    if ($targetBuckets.Count -gt 0) { Print-Warning "Khong doc duoc Terraform output, dung mau ten: $($targetBuckets -join ', ')" }
+                }
 
                 if ($targetBuckets.Count -gt 0) {
                     foreach ($b in $targetBuckets) {
@@ -173,7 +201,8 @@ try {
                 if ($logGroups) {
                     foreach ($lg in $logGroups) {
                         $lgName = $lg.logGroupName
-                        if ($lgName -like "*securetable*" -or $lgName -like "*SecureTable*" -or $lgName -like "API-Gateway-Execution-Logs*") {
+                        $isOurApiLog = ($stackApiId -ne "") -and ($lgName -like "API-Gateway-Execution-Logs_$stackApiId/*")
+                        if ($lgName -like "*securetable*" -or $isOurApiLog) {
                             Write-Host "  Dang xoa CloudWatch Log Group: $lgName ..." -ForegroundColor Cyan
                             aws logs delete-log-group --log-group-name $lgName --region $region 2>$null | Out-Null
                         }
@@ -209,7 +238,7 @@ try {
                 $matchedTbls = @($allTbls | Where-Object { $_ -like "*securetable*" })
                 if ($matchedTbls.Count -gt 0) { $lingeringIssues += "DynamoDB Table con sot: $($matchedTbls -join ', ')" }
             }
-        } catch {}
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
 
         # Check API Gateway
         try {
@@ -219,17 +248,17 @@ try {
                 $matchedApis = @($allApis | Where-Object { $_.name -like "*securetable*" } | ForEach-Object { $_.name })
                 if ($matchedApis.Count -gt 0) { $lingeringIssues += "API Gateway con sot: $($matchedApis -join ', ')" }
             }
-        } catch {}
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
 
         # Check Cognito
         try {
-            $poolRaw = aws cognito-idp list-user-pools --max-results 20 --region $region --output json 2>$null
+            $poolRaw = aws cognito-idp list-user-pools --max-results 60 --region $region --output json 2>$null
             if ($poolRaw) {
                 $allPools = ($poolRaw | ConvertFrom-Json).UserPools
                 $matchedPools = @($allPools | Where-Object { $_.Name -like "*securetable*" } | ForEach-Object { $_.Name })
                 if ($matchedPools.Count -gt 0) { $lingeringIssues += "Cognito User Pool con sot: $($matchedPools -join ', ')" }
             }
-        } catch {}
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
 
         # Check WAF
         try {
@@ -239,17 +268,17 @@ try {
                 $matchedWafs = @($allWafs | Where-Object { $_.Name -like "*securetable*" } | ForEach-Object { $_.Name })
                 if ($matchedWafs.Count -gt 0) { $lingeringIssues += "WAF WebACL con sot: $($matchedWafs -join ', ')" }
             }
-        } catch {}
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
 
         # Check S3
         try {
             $s3Raw = aws s3api list-buckets --output json 2>$null
             if ($s3Raw) {
                 $allS3 = ($s3Raw | ConvertFrom-Json).Buckets
-                $matchedS3 = @($allS3 | Where-Object { $_.Name -like "securetable-*" } | ForEach-Object { $_.Name })
+                $matchedS3 = @($allS3 | Where-Object { ($stackBuckets -contains $_.Name) -or ($_.Name -match '^securetable-(frontend|assets|backup)-[a-z0-9]+-[0-9a-f]{8}$') } | ForEach-Object { $_.Name })
                 if ($matchedS3.Count -gt 0) { $lingeringIssues += "S3 Bucket con sot: $($matchedS3 -join ', ')" }
             }
-        } catch {}
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
 
         # Check CloudWatch Log Groups
         try {
@@ -259,7 +288,16 @@ try {
                 $matchedLogs = @($allLogs | Where-Object { $_.logGroupName -like "*securetable*" } | ForEach-Object { $_.logGroupName })
                 if ($matchedLogs.Count -gt 0) { $lingeringIssues += "CloudWatch Log Group con sot: $($matchedLogs -join ', ')" }
             }
-        } catch {}
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
+
+        # [Review 2026-11-05] Check CloudFront (global) — ban cu bo sot
+        try {
+            $cfRaw = aws cloudfront list-distributions --query "DistributionList.Items[?contains(Comment, 'SecureTable')].[Id,Status]" --output json 2>$null
+            if ($LASTEXITCODE -eq 0 -and $cfRaw) {
+                $cfItems = @($cfRaw | ConvertFrom-Json)
+                if ($cfItems.Count -gt 0) { $lingeringIssues += "CloudFront con sot: $(($cfItems | ForEach-Object { $_ -join ':' }) -join ', ')" }
+            }
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
 
         # Check SNS Topics
         try {
@@ -269,37 +307,39 @@ try {
                 $matchedSns = @($allSns | Where-Object { $_.TopicArn -like "*securetable*" } | ForEach-Object { $_.TopicArn })
                 if ($matchedSns.Count -gt 0) { $lingeringIssues += "SNS Topic con sot: $($matchedSns -join ', ')" }
             }
-        } catch {}
+        } catch { $lingeringIssues += "Khong kiem tra duoc (loi CLI/quyen): $($_.Exception.Message)" }
 
         if ($lingeringIssues.Count -gt 0) {
             Print-ErrorMsg "CANH BAO: Phat hien mot so tai nguyen chua bi xoa het:"
             foreach ($issue in $lingeringIssues) {
                 Write-Host "  - $issue" -ForegroundColor Red
             }
-        } else {
-            Print-ZeroCost "XAC NHAN AUDIT: 100% Tai nguyen tren ap-southeast-1 da bi xoa sach hoan toan!"
+            Write-Host "`nKHONG cap chung nhan Zero-Cost. Xu ly cac muc tren (hoac chay lai script) roi kiem tra Billing." -ForegroundColor Red
+            exit 2
         }
+        Print-ZeroCost "XAC NHAN AUDIT: Khong con tai nguyen SecureTable nao trong cac dich vu da kiem tra."
     } else {
-        Print-ZeroCost "Terraform State da xoa sach toan bo tai nguyen."
+        Print-Warning "Khong co AWS CLI nen KHONG the hau kiem. Khong cap chung nhan Zero-Cost."
+        exit 3
     }
 
     # ---------------------------------------------------------------------------------------------
-    # 6. ZERO-COST FINAL GUARANTEE REPORT
+    # 6. ZERO-COST REPORT (chi in khi hau kiem sach)
     # ---------------------------------------------------------------------------------------------
-    Print-Header "CHUNG NHAN ZERO-COST: NGAN SACH AN TOAN TUYET DOI"
-    Print-AuditRow "5 Bang DynamoDB"            "DA XOA HOAN TOAN"  "0.00 USD"
-    Print-AuditRow "Amazon API Gateway"          "DA XOA HOAN TOAN"  "0.00 USD"
-    Print-AuditRow "Cognito User Pool & Auth"    "DA XOA HOAN TOAN"  "0.00 USD"
-    Print-AuditRow "3 S3 Buckets (Web/Asset/Bkp)""DA XOA HOAN TOAN"  "0.00 USD"
-    Print-AuditRow "Amazon SNS Alert Topic"      "DA XOA HOAN TOAN"  "0.00 USD"
-    Print-AuditRow "CloudFront CDN Distribution" "DA XOA HOAN TOAN"  "0.00 USD"
-    Print-AuditRow "AWS WAF v2 WebACL"           "DA XOA HOAN TOAN"  "0.00 USD"
-    Print-AuditRow "CloudWatch Log Groups"       "DA DON SACH 100%"  "0.00 USD"
-    Print-AuditRow "AWS KMS Customer Keys"       "0 KEYS (MIEN PHI)" "0.00 USD"
+    Print-Header "KET QUA HAU KIEM: KHONG CON TAI NGUYEN SECURETABLE"
+    Print-AuditRow "DynamoDB (5 bang)"            "KHONG CON"  "0.00 USD"
+    Print-AuditRow "API Gateway"                  "KHONG CON"  "0.00 USD"
+    Print-AuditRow "Cognito User Pool"            "KHONG CON"  "0.00 USD"
+    Print-AuditRow "S3 (frontend/assets/backup)"  "KHONG CON"  "0.00 USD"
+    Print-AuditRow "SNS Topic"                    "KHONG CON"  "0.00 USD"
+    Print-AuditRow "CloudFront Distribution"      "KHONG CON"  "0.00 USD"
+    Print-AuditRow "WAF v2 WebACL"                "KHONG CON"  "0.00 USD"
+    Print-AuditRow "CloudWatch Log Groups"        "KHONG CON"  "0.00 USD"
 
     Write-Host "`n========================================================" -ForegroundColor Green
-    Write-Host " KET LUAN: TAI KHOAN CUA BAN KHONG PHAT SINH BAT KY KHOAN PHI NAO!" -ForegroundColor Green
-    Write-Host " Thoi diem xac thuc: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Green
+    Write-Host " Luu y: chi phi da phat sinh TRUOC khi xoa van duoc tinh trong hoa don thang nay." -ForegroundColor Yellow
+    Write-Host " Kiem tra lai sau 24h tai Billing > Bills / Cost Explorer." -ForegroundColor Yellow
+    Write-Host " Thoi diem hau kiem: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Green
     Write-Host "========================================================`n" -ForegroundColor Green
 }
 finally {

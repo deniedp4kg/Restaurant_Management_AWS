@@ -1,0 +1,42 @@
+# =====================================================================================================================
+# CHECKOV — danh sách rủi ro ĐÃ CHẤP NHẬN (có lý do). CI chạy blocking: mọi lỗi MỚI ngoài danh sách này sẽ làm đỏ build.
+# Rà soát lại danh sách này mỗi khi thay đổi kiến trúc. Review 2026-11-05.
+# =====================================================================================================================
+directory:
+  - infra/terraform
+framework:
+  - terraform
+skip-path:
+  - infra/terraform/legacy_3tier_modules
+  - infra/terraform/tests
+compact: true
+quiet: true
+skip-check:
+  # --- Quyết định 6 (Phương án A): không dùng KMS CMK, dùng mã hoá mặc định miễn phí ---
+  - CKV_AWS_119   # DynamoDB dùng AWS owned key thay vì CMK
+  - CKV_AWS_145   # S3 dùng SSE-S3 (AES256) thay vì SSE-KMS
+  - CKV_AWS_26    # SNS không mã hoá: Budgets không publish được vào topic mã hoá bằng AWS managed key
+  # --- Chi phí vượt ngân sách $10/tháng hoặc không cần cho đồ án ---
+  - CKV_AWS_120   # API Gateway cache tính phí theo giờ (~$14/tháng cho 0.5GB)
+  - CKV_AWS_225   # như trên (cache ở method settings)
+  - CKV_AWS_144   # S3 cross-region replication: nhân đôi chi phí lưu trữ
+  - CKV_AWS_310   # CloudFront origin failover: cần bucket/region thứ 2
+  - CKV_AWS_18    # S3 server access logging: tuỳ chọn, bật khi cần điều tra
+  - CKV_AWS_86    # CloudFront access logging: tuỳ chọn
+  - CKV2_AWS_62   # S3 event notifications: chưa có consumer
+  - CKV2_AWS_31   # WAF logging: tính phí theo GB; WAF chỉ bật khi pentest
+  - CKV2_AWS_4    # API execution logging (INFO) tốn phí; dùng access log JSON (enable_api_access_logs) thay thế
+  - CKV_AWS_73    # X-Ray: để sau khi có Lambda (Powertools Tracer)
+  # --- Thiết kế có chủ đích ---
+  - CKV2_AWS_29   # WAF REGIONAL tắt mặc định để bảo vệ ngân sách, bật bằng -EnableWaf khi pentest/demo
+  - CKV_AWS_68    # Không gắn WAF cho CloudFront (frontend tĩnh); WAF bảo vệ API
+  - CKV2_AWS_47   # như trên
+  - CKV2_AWS_42   # Không có tên miền riêng => dùng chứng chỉ mặc định *.cloudfront.net
+  - CKV_AWS_174   # Chứng chỉ mặc định của CloudFront không cho đặt TLS tối thiểu 1.2 (cần domain + ACM)
+  - CKV2_AWS_51   # mTLS client certificate không phù hợp với trình duyệt/tablet
+  - CKV2_AWS_53   # /health là MOCK không nhận input
+  - CKV_AWS_59    # /health công khai có chủ đích (smoke test), không chạm dữ liệu
+  - CKV_AWS_374   # Geo restriction: có thể bật "VN" sau khi thống nhất với nhóm (miễn phí)
+  - CKV2_AWS_61   # Bucket frontend build lại được từ mã nguồn, không cần lifecycle
+  - CKV_AWS_21    # Bucket frontend không cần versioning (build lại được)
+  - CKV_AWS_237   # create_before_destroy cho REST API không cần (một stage dev)

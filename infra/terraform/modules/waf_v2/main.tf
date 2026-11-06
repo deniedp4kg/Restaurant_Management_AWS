@@ -8,6 +8,29 @@ resource "aws_wafv2_web_acl" "main" {
     allow {}
   }
 
+  # Rule 0: AWS Managed Known Bad Inputs (Log4j/CVE-2021-44228, payload độc hại đã biết) — 200 WCU, $1/tháng
+  rule {
+    name     = "AWSManagedRulesKnownBadInputsRuleSet"
+    priority = 5
+
+    override_action {
+      none {}
+    }
+
+    statement {
+      managed_rule_group_statement {
+        name        = "AWSManagedRulesKnownBadInputsRuleSet"
+        vendor_name = "AWS"
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "KnownBadInputsMetric"
+      sampled_requests_enabled   = true
+    }
+  }
+
   # Rule 1: AWS Managed Common Rule Set (General Protection & XSS)
   rule {
     name     = "AWSManagedRulesCommonRuleSet"
@@ -54,7 +77,9 @@ resource "aws_wafv2_web_acl" "main" {
     }
   }
 
-  # Rule 3: Custom IP Rate-Limiting Rule (100 req per 5 minutes)
+  # Rule 3: Rate limit theo IP (mỗi cửa sổ 5 phút).
+  # LƯU Ý NGHIỆP VỤ: mọi tablet trong nhà hàng thường đi ra Internet qua CÙNG 1 IP công cộng (router quán),
+  # nên giới hạn quá thấp (100) sẽ chặn nhầm cả nhà hàng giờ cao điểm. Mặc định mới: 1000 / 5 phút.
   rule {
     name     = "RateLimitPerIP"
     priority = 30

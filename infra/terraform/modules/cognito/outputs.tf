@@ -17,3 +17,8 @@ output "web_client_id" {
   description = "Cognito Web App Client ID for Frontend React"
   value       = aws_cognito_user_pool_client.web.id
 }
+
+output "group_names" {
+  description = "Danh sách tên nhóm Cognito (dùng cho @require_roles)"
+  value       = sort(keys(aws_cognito_user_group.this))
+}

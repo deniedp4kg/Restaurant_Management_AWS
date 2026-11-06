@@ -2,11 +2,19 @@ aws_region          = "ap-southeast-1"
 project_name        = "securetable"
 environment         = "dev"
 budget_limit_amount = "10.0"
-alert_emails        = ["devsecops.securetable@example.com"]
+alert_emails        = ["ban-hay-thay-email-that@gmail.com"] # BẮT BUỘC đổi sang email thật; deploy script sẽ chặn email mẫu
 
 # Keep false during development to protect $10 budget. Set to true during Pentest & Demo.
 enable_waf          = false
-waf_rate_limit      = 100
+waf_rate_limit      = 1000
 
 throttling_rate_limit  = 50
 throttling_burst_limit = 100
+
+# Review 2026-11-05 — các biến mới (giữ mặc định nếu chưa chắc)
+enable_cognito_threat_protection = false # true = tier PLUS, có phí
+refresh_token_validity_days      = 1
+dynamodb_deletion_protection     = false # bật khi demo, tắt trước khi nuke
+cors_allow_origin                = "*"   # demo: "https://<cloudfront_domain_name>"
+enable_api_access_logs           = false
+log_retention_days               = 7

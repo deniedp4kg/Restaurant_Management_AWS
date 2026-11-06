@@ -1,27 +1,30 @@
-name: DevSecOps CI/CD Pipeline - SecureTable
+name: DevSecOps CI - SecureTable
+
+# Review 2026-11-05: các cổng bảo mật chuyển sang BLOCKING (build đỏ khi có lỗi mới).
+# Rủi ro đã chấp nhận được liệt kê có lý do trong .checkov.yaml.
+# TODO (khuyến nghị GitHub): ghim mọi action theo commit SHA đầy đủ thay vì tag (chống supply-chain).
 
 on:
   push:
-    branches: [ "main", "develop" ]
+    branches: ["main", "develop"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 permissions:
   contents: read
 
 jobs:
-  # -------------------------------------------------------------------------------------------------------------------
-  # 1. SECURITY & IAC STATIC ANALYSIS (SAST & SECRETS DETECTION)
-  # -------------------------------------------------------------------------------------------------------------------
+  # ---------------------------------------------------------------------------------------------
+  # 1. SECRETS + IaC SECURITY (blocking)
+  # ---------------------------------------------------------------------------------------------
   security-iac-scan:
-    name: "Secrets & IaC Security Static Analysis"
+    name: "Secrets & IaC Security"
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # can toan bo lich su de quet bi mat
+          fetch-depth: 0 # gitleaks cần toàn bộ lịch sử commit
 
       - name: Install Gitleaks 8.24.3 (CLI, kiem tra SHA256)
         run: |
@@ -34,71 +37,69 @@ jobs:
       - name: Run Gitleaks Secret Detection (blocking)
         run: /tmp/gitleaks git --redact --verbose --exit-code 1 .
 
-      # Terraform Security Scanning (tfsec)
-      - name: Run tfsec on Terraform code
-        uses: aquasecurity/tfsec-action@v1.0.0
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          working_directory: infra/terraform
-          soft_fail: true
+          python-version: "3.12"
 
-      # Software Composition Analysis (Trivy Scan)
-      - name: Run Trivy Vulnerability Scanner (FS)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+      - name: Checkov IaC Scan (blocking, theo .checkov.yaml)
+        run: |
+          pip install checkov==3.4.3
+          checkov --config-file .checkov.yaml
+
+      - name: Trivy FS Scan (CRITICAL/HIGH, blocking)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0 (immutable release; tag 0.28.0 đã bị gỡ)
         with:
-          scan-type: 'fs'
+          scan-type: "fs"
           ignore-unfixed: true
-          severity: 'CRITICAL,HIGH'
-          format: 'table'
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"
+          format: "table"
 
-  # -------------------------------------------------------------------------------------------------------------------
-  # 2. BACKEND PYTHON LAMBDA SECURITY & QUALITY (BANDIT & FLAKE8)
-  # -------------------------------------------------------------------------------------------------------------------
-  backend-python-scan:
-    name: "Backend Python Security & Linting"
+  # ---------------------------------------------------------------------------------------------
+  # 2. PYTHON: unit test + SAST + lint (blocking)
+  # ---------------------------------------------------------------------------------------------
+  backend-python:
+    name: "Backend Python Tests & Security"
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.12 (khớp runtime Lambda đề xuất)
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.12"
 
-      - name: Install Lint & Security Tools
+      - name: Install tools
         run: |
           python -m pip install --upgrade pip
-          pip install flake8 bandit pytest
+          pip install flake8 bandit pytest boto3 moto
 
-      - name: Security Scan Python Code (Bandit)
+      - name: Unit tests (pytest)
         run: |
-          if [ -d "functions" ]; then
-            bandit -r functions/ -ll || true
-          fi
-          if [ -d "backend-config" ]; then
-            bandit -r backend-config/ -ll || true
-          fi
+          python -m pytest -q backend-config
+          if [ -d "functions" ]; then python -m pytest -q functions; fi
 
-      - name: Lint Python Code (Flake8)
+      - name: Bandit (medium+ severity, blocking)
         run: |
-          if [ -d "functions" ]; then
-            flake8 functions/ --max-line-length=120 --ignore=E501 || true
-          fi
-          if [ -d "backend-config" ]; then
-            flake8 backend-config/ --max-line-length=120 --ignore=E501 || true
-          fi
+          bandit -r backend-config/rbac_decorator.py -ll
+          if [ -d "functions" ]; then bandit -r functions/ -ll -x '*/tests/*'; fi
 
-  # -------------------------------------------------------------------------------------------------------------------
-  # 3. TERRAFORM FORMAT & VALIDATION
-  # -------------------------------------------------------------------------------------------------------------------
-  terraform-validate:
-    name: "Terraform Format & Syntax Validation"
+      - name: Flake8 (blocking)
+        run: |
+          flake8 backend-config/rbac_decorator.py backend-config/test_rbac_decorator.py --max-line-length=120
+          if [ -d "functions" ]; then flake8 functions/ --max-line-length=120; fi
+
+  # ---------------------------------------------------------------------------------------------
+  # 3. TERRAFORM: fmt + validate + test (mock provider, không cần tài khoản AWS)
+  # ---------------------------------------------------------------------------------------------
+  terraform:
+    name: "Terraform Format, Validate & Test"
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: infra/terraform
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -106,24 +107,26 @@ jobs:
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.16.6"
+          terraform_version: "1.16.6" # đã chạy được trên CI của nhóm; cần >= 1.7 cho mock_provider
 
       - name: Terraform Format Check
-        run: terraform fmt -check -diff
+        run: terraform fmt -check -recursive -diff
 
-      - name: Terraform Init
-        run: terraform init -backend=false
+      - name: Terraform Init (không backend)
+        run: terraform init -backend=false -input=false
 
       - name: Terraform Validate
         run: terraform validate
 
-  # -------------------------------------------------------------------------------------------------------------------
-  # 4. FRONTEND REACT BUILD & SECURITY AUDIT
-  # -------------------------------------------------------------------------------------------------------------------
-  frontend-build-audit:
-    name: "Frontend React Build & Security Audit"
-    runs-on: ubuntu-latest
+      - name: Terraform Test (tests/*.tftest.hcl)
+        run: terraform test
 
+  # ---------------------------------------------------------------------------------------------
+  # 4. FRONTEND (khi Nga commit frontend/)
+  # ---------------------------------------------------------------------------------------------
+  frontend-build-audit:
+    name: "Frontend Build & Audit"
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -133,13 +136,13 @@ jobs:
         with:
           node-version: 20
 
-      - name: Audit & Build React Application
+      - name: Audit (critical = blocking) & Build
         run: |
           if [ -f "frontend/package.json" ]; then
             cd frontend
-            npm ci || npm install
-            npm audit --audit-level=high || true
+            npm ci
+            npm audit --audit-level=critical
             npm run build
           else
-            echo "Skipping Frontend Build: frontend/package.json not yet committed by Member 2."
+            echo "Bỏ qua: frontend/package.json chưa có."
           fi

@@ -135,6 +135,38 @@ resource "aws_s3_bucket_lifecycle_configuration" "backup" {
     expiration {
       days = 365
     }
+
+    # Versioning đang bật => phiên bản cũ (noncurrent) sẽ tồn tại mãi nếu không có rule này.
+    noncurrent_version_expiration {
+      noncurrent_days = 30
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
+}
+
+# Lưu ý chi phí (AWS, 09/2024): lifecycle mặc định KHÔNG chuyển object < 128 KB sang lớp lưu trữ khác.
+# => Nên gộp báo cáo/backup thành file lớn theo ngày thay vì nhiều file nhỏ.
+
+# Bucket assets: không cần Glacier, nhưng phải dọn version cũ của ảnh và multipart dở dang.
+resource "aws_s3_bucket_lifecycle_configuration" "assets" {
+  bucket = aws_s3_bucket.assets.id
+
+  rule {
+    id     = "cleanup-old-asset-versions"
+    status = "Enabled"
+
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days = 30
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
   }
 }
 
@@ -285,6 +317,16 @@ resource "aws_s3_bucket_policy" "frontend" {
     Version = "2012-10-17"
     Statement = [
       {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource  = [aws_s3_bucket.frontend.arn, "${aws_s3_bucket.frontend.arn}/*"]
+        Condition = {
+          Bool = { "aws:SecureTransport" = "false" }
+        }
+      },
+      {
         Sid    = "AllowCloudFrontFrontendReadOnly"
         Effect = "Allow"
         Principal = {
@@ -309,6 +351,16 @@ resource "aws_s3_bucket_policy" "assets" {
     Version = "2012-10-17"
     Statement = [
       {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource  = [aws_s3_bucket.assets.arn, "${aws_s3_bucket.assets.arn}/*"]
+        Condition = {
+          Bool = { "aws:SecureTransport" = "false" }
+        }
+      },
+      {
         Sid    = "AllowCloudFrontAssetsReadOnly"
         Effect = "Allow"
         Principal = {
@@ -324,4 +376,28 @@ resource "aws_s3_bucket_policy" "assets" {
       }
     ]
   })
+}
+
+# Bucket backup: không ai được truy cập qua HTTP thường. Quyền đọc/ghi cụ thể sẽ cấp qua IAM role
+# của Lambda báo cáo/backup + Admin khi module lambda được thêm (đặc tả: "Chỉ Lambda Role + Admin").
+resource "aws_s3_bucket_policy" "backup" {
+  bucket = aws_s3_bucket.backup.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource  = [aws_s3_bucket.backup.arn, "${aws_s3_bucket.backup.arn}/*"]
+        Condition = {
+          Bool = { "aws:SecureTransport" = "false" }
+        }
+      }
+    ]
+  })
+
+  depends_on = [aws_s3_bucket_public_access_block.backup]
 }

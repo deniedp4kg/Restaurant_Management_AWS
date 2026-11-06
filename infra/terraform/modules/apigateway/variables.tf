@@ -26,3 +26,21 @@ variable "throttling_burst_limit" {
   type        = number
   default     = 100
 }
+
+variable "cors_allow_origin" {
+  description = "Origin được phép gọi API (ví dụ https://dxxxx.cloudfront.net). '*' chỉ nên dùng khi dev."
+  type        = string
+  default     = "*"
+}
+
+variable "enable_access_logs" {
+  description = "Bật access log JSON cho stage API Gateway (CloudWatch Logs, có phí ingest nhỏ)"
+  type        = bool
+  default     = false
+}
+
+variable "log_retention_days" {
+  description = "Số ngày giữ log (tránh log lưu vô hạn gây phí)"
+  type        = number
+  default     = 7
+}
