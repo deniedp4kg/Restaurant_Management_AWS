@@ -1,0 +1,203 @@
+Is graduation difficult
+
+Very difficult, as we don’t evaluate through tests but through your ability to build real-world projects. Requirements increase with your skill level
+
+If you’re juniormiddle
+
+Build a complete serverless system on AWS
+Implement end-to-end CICD pipeline with comprehensive testing
+Build monitoring system with custom metrics and alerts
+100% Infrastructure as Code with rollback capability
+Implement security following CIS AWS Foundations Benchmark
+Integrate OAuth 2.0 and session management
+Build API Gateway with rate limiting and caching
+Design cloud-optimized database schema
+Implement backup and restore strategy
+If you’re seniorprinciple
+
+Build distributed system capable of
+DDoS protection at Network and Application layers
+Multi-dimensional auto-scaling with 1M CCU
+Latency  100ms at 99th percentile
+99.99% availability
+Fully implement
+OWASP Top 10 and SANS Top 25
+Cloud Design Patterns
+AWS Well-Architected Framework
+Twelve-Factor App methodology
+Deploy
+Multi-Region Active-Active Architecture
+Zero Trust Security with IAM Roles
+Event-Driven Architecture with KinesisKafka
+Service Mesh with IstioApp Mesh
+Blue-Green and Canary Deployments
+Optimize
+Operating costs  $1000month for 1M users
+Recovery Time Objective (RTO  15 minutes)
+Recovery Point Objective (RPO  1 minute)
+Build
+Chaos Engineering Framework
+Security Automation and Compliance Checks
+Cost Optimization Pipeline
+Performance Testing Framework
+The key is the word “proud” - each project must be a complete case study where you can
+
+Present detailed architecture
+Demo all features
+Explain every design decision
+Prove achieved metrics
+Share lessons learned
+Write in-depth blog posts
+With project quality meeting requirements, you will
+
+Qualify to apply for AWS Community Builder
+Be invited as a speaker at AWS events
+Have opportunities to contribute to AWS blogs
+Get priority access to AWS beta programs
+Receive AWS credits for further development
+Connect with AWS Heroes and experts
+Have opportunities to contribute to AWS open source
+
+What kind of projects will I work on during the program?
+
+FCJ Workforce focuses on real-world AWS projects, including:
+
+Building serverless applications
+Deploying microservices systems
+Designing and implementing databases
+Automating CI/CD pipelines
+Security and compliance
+Cost and performance optimization
+Projects are designed to help students apply knowledge in practice and build an impressive portfolio.
+
+What does the program content include?
+
+The program is divided into specialized tracks, with each student choosing a track that aligns with their career goals:
+
+Basic Track - AWS Foundation (Mandatory):
+Setting up and managing your first AWS account
+Cost management with AWS Budgets
+Basic architecture with VPC, EC2, S3, RDS
+Identity & Access Management (IAM)
+Monitoring with CloudWatch
+AWS CLI and basic Infrastructure as Code
+DevOps & Automation Track:
+CI/CD pipeline with CodePipeline/CodeBuild/CodeDeploy
+Advanced Infrastructure as Code with CloudFormation/CDK
+Container orchestration with ECS/EKS
+Advanced monitoring and observability
+Blue/Green and Canary deployments
+DevOps best practices and culture
+Security & Compliance Track:
+Zero Trust Architecture
+Identity Federation and SSO
+Encryption and Key Management
+Security Automation
+Compliance frameworks
+Security best practices
+Data & Analytics Track:
+Data Lake architecture
+ETL pipelines with Glue
+Real-time analytics
+Machine Learning operations
+Business Intelligence
+Data governance
+Serverless & Modern Applications Track:
+Event-driven architecture
+Microservices
+GraphQL APIs with AppSync
+Serverless patterns
+Application modernization
+Performance optimization
+AI/ML & Generative AI Track:
+Foundation Models with Amazon Bedrock
+RAG pattern implementation
+Fine-tuning LLMs
+AI-powered applications
+Multi-modal AI systems
+MLOps
+Each track requires students to complete:
+
+5 practical projects with increasing difficulty
+3 in-depth knowledge sharing sessions
+Contributions to documentation
+Mentoring for subsequent cohorts
+Practical Projects by Level:
+
+Junior Level Projects:
+Build complete serverless web application
+Deploy automated CI/CD pipeline
+Design monitoring system with custom metrics
+Implement security following AWS best practices
+Build simple data pipeline
+Middle Level Projects:
+Microservices architecture with containers
+Multi-region deployment
+Advanced security implementation
+Real-time data processing
+ML model deployment pipeline
+Senior Level Projects:
+Large-scale distributed systems
+Multi-tenant architecture
+Enterprise security framework
+AI/ML production systems
+Cross-region disaster recovery
+Principal Level Projects:
+Global-scale applications
+FinOps optimization framework
+Zero-trust security platform
+MLOps platform
+Enterprise modernization framework
+Each project requires:
+
+Detailed architecture design
+Complete implementation
+Comprehensive documentation
+Demo video
+Technical blog post
+Meetup presentation
+Speaker Sharing Program:
+
+AWS Architecture Series:
+Well-Architected Framework deep dive
+Microservices best practices
+Serverless architecture patterns
+Multi-region strategies
+Cost optimization techniques
+DevOps & Automation Series:
+GitOps workflows
+Infrastructure as Code advanced patterns
+Container orchestration strategies
+Monitoring & observability
+Automation best practices
+Security & Compliance Series:
+Zero Trust implementation
+Security automation
+Compliance frameworks
+Incident response
+Security best practices
+Data & Analytics Series:
+Data Lake architecture
+Real-time analytics
+ML operations
+Data governance
+Analytics best practices
+AI/ML Series:
+Foundation Models
+RAG implementations
+LLM fine-tuning
+AI applications
+MLOps practices
+Modern Applications Series:
+Event-driven patterns
+API design
+Frontend optimization
+Mobile backends
+Performance tuning
+Each speaker must:
+
+Prepare professional slide deck
+Live or recorded demo
+Q&A session
+Follow-up materials
+Technical blog post

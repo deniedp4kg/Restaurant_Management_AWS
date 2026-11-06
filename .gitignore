@@ -1,0 +1,68 @@
+# =====================================================================================================================
+# SECURITY CRITICAL: GITIGNORE TO PREVENT CREDENTIAL LEAKS  (review 2026-11-05)
+# =====================================================================================================================
+
+# --- Toàn bộ thư mục khoá & thông tin đăng nhập (KHÔNG BAO GIỜ commit) ---
+key/
+*.pem
+*.ppk
+*.rdp
+*.key
+*accessKeys*.csv
+*credentials*.csv
+*_credentials*
+.aws/
+.env
+.env.*
+!.env.example
+
+# --- Thông số deploy sinh tự động (chứa ID tài nguyên, ARN người deploy) ---
+backend-config/deployed_env.json
+backend-config/deployed_env.env
+
+# --- Terraform: state & biến cục bộ (state có thể chứa dữ liệu nhạy cảm) ---
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+.terraform/
+*.tfplan
+crash.log
+crash.*.log
+# LƯU Ý: KHÔNG ignore .terraform.lock.hcl — HashiCorp khuyến nghị commit file khoá phiên bản provider.
+
+# --- Python / Lambda ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+*.zip
+
+# --- Frontend (React/Vite) ---
+node_modules/
+dist/
+coverage/
+
+# --- Java & Spring Boot (legacy) ---
+target/
+*.jar
+*.war
+
+# --- IDE & OS ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+Khao-sat/*.xlsx
+Khao-sat/analysis-*/survey-extract.json

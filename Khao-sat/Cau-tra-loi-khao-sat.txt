@@ -1,0 +1,132 @@
+﻿Khảo sát hoạt động và nhu cầu cải thiện quản lý công trình
+Ngày xuất: 3/10/2026
+
+A Thông tin công ty và cách làm việc
+
+1. Anh/Chị đang phụ trách công việc gì trong công ty?
+Tên công ty hoặc tên viết tắt — có thể bỏ trống: EVG
+Vai trò và những việc Anh/Chị trực tiếp phụ trách: Giám đốc Công ty
+
+2. Công ty thường nhận những loại công việc và công trình nào?
+Lựa chọn: Tổng thầu thi công; Thi công một phần hoặc thầu phụ; Quản lý hoặc giám sát công trình; Thiết kế và thi công; Sửa chữa hoặc cải tạo
+Loại công trình thường làm, địa bàn và công việc khác — ví dụ nhà xưởng, kho, nhà ở: Nhà xưởng, nhà kho, công trình công nghiệp.
+
+3. Quy mô hoạt động hiện tại của công ty như thế nào?
+Số công trình đang làm cùng lúc; thời gian thường kéo dài của một công trình: 3 đến 5 công trình. Thời gian hoàn thành từ 3 đến 9 tháng
+Số người ở văn phòng; số người ngoài công trường; số tổ đội hoặc nhà thầu phụ thường phối hợp: - Số người văn phòng 5~10 người
+- 50~60
+- 15~20 nhà thầu
+
+4. Những ai phụ trách các công việc chính?
+Điều hành công trường và phân công nhân công: - Bộ phận thiết kế: Phòng thiết kế (nguyên, thành, outsource)
+- Bộ phận làm thầu: Trưởng phòng QS (Vũ)
+- Bộ phận thi công: Ban chỉ huy công trường (Song)
+Mua vật tư, theo dõi chi phí và thanh toán: Phòng thu mua: Trưởng bộ phận khảo sát giá, thu mua, làm hợp đồng, thanh toán, kiểm soát thanh toán giao nhận hàng hóa và xuất hóa đơn, bảo hành bảo trì (Vũ)
+Bản vẽ, chất lượng, hồ sơ và làm việc với chủ đầu tư/cơ quan liên quan: - Bộ phận thiết kế: Phòng thiết kế (nguyên, thành, outsource)
+
+5. Thông tin và công việc hiện được ghi nhận, trao đổi ở đâu?
+Lựa chọn: Trao đổi trực tiếp hoặc điện thoại; Zalo hoặc ứng dụng nhắn tin; Sổ tay hoặc giấy tờ; Excel hoặc Word; Email; Thư mục dùng chung hoặc lưu trữ trực tuyến; Phần mềm chuyên dụng
+Công cụ khác; nơi đang giữ thông tin được coi là bản chính hoặc mới nhất: Văn phòng CÔng ty, máy photo, máy in, tài liệu giấy tờ, Whatapps, wechat, ...etc
+
+B Những khó khăn cần ưu tiên
+
+6. Gần đây, việc gì khiến Anh/Chị mất thời gian, phải nhắc lại hoặc lo lắng nhiều nhất?
+Những việc gây khó khăn nhất: - Kiểm soát tiến độ
+- Tìm Nhà Cung cấp
+- Kiểm soát Bảng vẽ Thiết kế và thi công thực tế, giấy tờ
+- Không theo dõi được thị trường, nhà cung cấp chậm trễ trong việc đặt và giao hàng
+- Chi phí thay đổi theo từng thời điểm khó lường trước khiến công việc bị đình trệ
+
+7. Mức độ khó khăn trong từng công việc dưới đây là bao nhiêu?
+Nắm tiến độ và tổng hợp báo cáo công trường: Ảnh hưởng đáng kể
+Giao việc, bàn giao và theo dõi người chịu trách nhiệm: Ảnh hưởng đáng kể
+Lập nhu cầu vật tư và duyệt mua: Ảnh hưởng đáng kể
+So sánh báo giá và chọn nhà cung cấp: Ảnh hưởng đáng kể
+Theo dõi giao nhận, tồn kho và thất thoát vật tư: Ảnh hưởng đáng kể
+Phân công tổ đội, ngày công và nhân công: Ảnh hưởng đáng kể
+Thay đổi bản vẽ, phạm vi hoặc khối lượng phát sinh: Ảnh hưởng đáng kể
+Chất lượng thi công, sai sót và làm lại: Cản trở nghiêm trọng
+An toàn lao động và ghi nhận sự cố: Ảnh hưởng đáng kể
+Họp, thống nhất quyết định và theo dõi cam kết: Ít ảnh hưởng
+Hồ sơ, giấy phép, nghiệm thu và bàn giao: Cản trở nghiêm trọng
+Chi phí, tạm ứng, thanh toán và công nợ: Ảnh hưởng đáng kể
+
+8. Trong các khó khăn trên, ba việc nào cần xử lý trước?
+Ưu tiên 1 và lý do: Thay đổi bản vẽ, phạm vi hoặc khối lượng phát sinh
+Ưu tiên 2 và lý do: Giao việc, bàn giao và theo dõi người chịu trách nhiệm
+Ưu tiên 3 và lý do: Chi phí, tạm ứng, thanh toán và công nợ
+
+C Làm rõ một vấn đề thực tế
+
+9. Lần gần nhất vấn đề này xảy ra là khi nào và chuyện gì đã diễn ra?
+Thời điểm và bối cảnh: 2 tháng trước, bản vẽ thi công và giấy xin phép xây dựng, không được kiểm soát chặt chẽ, không tương đồng nhau, có sai số, nên khi thi công nhà xưởng bị sai lệch về kích thước và vị trí, phải điều chỉnh mới tiếp tục thi công
+Việc đáng lẽ phải xảy ra; việc thực tế đã xảy ra; ai hoặc bộ phận nào bị ảnh hưởng: đáng lẽ sẽ không cần phải lại chỉnh sửa lại. Việc này Gây lãng phí nguồn vốn, chậm tiến độ thi công của chủ thầu. Cả công ty đều bị ảnh hưởng
+
+10. Vấn đề tương tự xảy ra thường xuyên đến mức nào?
+Lựa chọn: Thỉnh thoảng theo giai đoạn công trình
+Số lần ước lượng trong 3 tháng hoặc trong công trình gần nhất, nếu biết: 2 lần
+
+11. Vấn đề gây hậu quả cụ thể gì?
+Thời gian mất thêm hoặc số ngày chậm; những người phải tham gia xử lý: mất 1 tháng để sửa đổi. Cả Công ty
+Chi phí phát sinh, làm lại, tranh cãi, chất lượng hoặc hậu quả khác: chí phí phát sinh Nhiều, ko làm lại, nhưng phải điều chỉnh, chất lượng giảm sút
+Cơ sở ước lượng — ví dụ tin nhắn, nhật ký, hóa đơn, kinh nghiệm; có thể ghi “Chưa có số liệu”: Nhật ký, hóa đơn, tin nhắn, trên giấy tờ, hợp đồng đã ký
+
+12. Công việc này hiện đi qua những bước và những người nào?
+Các bước hiện tại, bao gồm người kiểm tra hoặc phê duyệt: Nguyên vẽ bản thiết kế -> Song kiểm tra bản thiết kế chưa đủ kỹ-> Song Thi công trên bản thiết kế sai
+
+13. Công ty đang xử lý tình huống này bằng cách nào, và vì sao nó vẫn xảy ra?
+Cách xử lý hiện tại; phần nào đang hoạt động tốt và cần giữ lại: Phải rà soát lại toàn bộ thiết kế, điều chỉnh thiết kế, trao đổi với các bên để thống nhất cách sử lý mới. Cách xử lý này đã giúp cho bản thiết kế tiếp theo được thông qua và được tiếp tục thi công
+Nguyên nhân Anh/Chị cho là chính; bằng chứng hoặc điều cần tìm hiểu thêm: Nguyên nhân chính thiếu Kiểm tra, đối chiếu, thiếu bước xác nhận lại trước khi thi công
+
+14. Nếu có thông tin sớm hơn, Anh/Chị cần biết điều gì để quyết định hoặc xử lý?
+Thông tin cần biết, ai có thông tin đó và cần nhận vào thời điểm nào: bản vẽ đã có cho mọi nhân viên trong công ty từ sớm, chỉ là không được đối chiếu kĩ trước khi thi công
+Nếu chỉ thay đổi quy trình hoặc phân công rõ hơn, vấn đề đã giảm được chưa? Vì sao?: có nhưng giảm ít vì vẫn phụ thuộc vào người trực tiếp thi công
+
+D Kết quả mong muốn và giới hạn
+
+15. Nếu chỉ cải thiện một công việc trong tháng tới, Anh/Chị chọn việc nào?
+Công việc được chọn và điều cần tốt hơn so với hiện tại: Quản lý, kiểm tra, kiểm soát đặc biệt hồ sơ thiết kế, bản vẽ thi công và công việc trên công trường
+Những việc chưa cần đưa vào giai đoạn đầu; điều đang làm tốt cần giữ nguyên: Chưa rõ
+
+16. Sau 2–4 tuần dùng thử, dấu hiệu nào cho thấy công cụ có ích?
+Cách đo thứ nhất — hiện tại / mức mong muốn / người có thể xác nhận: Tiến độ hoàn thành kiểm tra sớm hiên tại tốn mất 1 ngày nên cần cải thiến tiến độ nhanh hơn 1 ngày, Vũ hoặc song sẽ là người xác nhận
+Cách đo thứ hai, nếu cần — hiện tại / mức mong muốn / người có thể xác nhận: Độ Chính xác khi đối chiếu các giấy tờ với nhau còn nhiều sai sót, điều cũng cần được cải thiện lên mức không còn sai sót nào, Vũ hoặc song sẽ là người xác nhận
+
+17. Ai cần nhập, kiểm tra, duyệt và xem thông tin của công việc được chọn?
+Người nhập; người kiểm tra hoặc duyệt; người chỉ cần xem: - Người nhập: Song hoặc Vũ (trước mắt là 2 người này)
+- người kiểm tra hoặc duyệt: Song hoặc Vũ (trước mắt là 2 người này)
+- người chỉ cần xem: tạm thời là những người còn lại trong công ty
+Thông tin nào chỉ một số người được xem? Có cần lưu lịch sử thay đổi hoặc phê duyệt không?: - Thông tin, giấy tờ của bộ phận nào thì chỉ bộ phận đó được xem, nếu bộ phận khác muốn xem phải được sự đồng ý của Vũ, Vũ có quyền xem tất cả giấy tờ của công ty
+- Cần lưu lịch sử thay đổi hoặc phê duyệt
+
+E Điều kiện để có thể áp dụng
+
+18. Những người trực tiếp sử dụng có điều kiện cập nhật thông tin thế nào?
+Lựa chọn: Chủ yếu dùng điện thoại; Có máy tính tại văn phòng; Có máy tính tại công trường; Mạng ổn định
+Vai trò nào sẽ cập nhật; khi nào thuận tiện; có thể dành khoảng bao nhiêu phút mỗi ngày?: Song, Vũ hoặc Nguyên sẽ là người cập nhật, khi những người này rảnh, có thể là từ 15 -> 30 phút
+Ngôn ngữ, kỹ năng sử dụng, ảnh/giọng nói hoặc yêu cầu thuận tiện khác: Ngôn ngữ chủ yếu tiếng việt, kỹ năng văn phòng bình thường, có thể hỗ trợ xử lý ảnh và ra lệnh bằng giọng nói
+
+19. Công ty đã từng thử thay đổi cách quản lý hoặc sử dụng công cụ nào chưa?
+Lựa chọn: Chưa từng thử
+Nếu đã thử: công cụ/cách làm, điều hữu ích và lý do chưa đáp ứng hoặc bị bỏ: Chưa trả lời
+
+20. Điều gì có thể khiến nhân viên khó sử dụng một công cụ mới?
+Lựa chọn: Phải nhập lại thông tin đã có ở nơi khác; Thao tác khó hoặc mất nhiều thời gian; Không rõ ai chịu trách nhiệm cập nhật; Chưa thấy lợi ích cho người trực tiếp sử dụng; Không đủ thiết bị hoặc kết nối; Lo ngại ai được xem dữ liệu; Thiếu người hướng dẫn và hỗ trợ
+Trở ngại khác và thay đổi nào sẽ giúp việc áp dụng dễ hơn: Có Trợ lý AI sẽ tốt hơn
+
+21. Công ty có thể cung cấp loại dữ liệu mẫu nào để nhóm tìm hiểu?
+Lựa chọn: Báo cáo hoặc nhật ký công trường; Phiếu yêu cầu vật tư và báo giá; Bảng giao nhận hoặc tồn kho; Biên bản họp và danh sách giao việc; Bảng nhân công hoặc phân công tổ đội; Danh mục hồ sơ hoặc biểu mẫu
+Ai có thể cho phép sử dụng dữ liệu? Thông tin nào không được đưa lên hệ thống trực tuyến?: Vũ là người nắm mọi dữ liệu của Công ty, Song với Nguyên có quyền hạn chế! đa số dữ liệu của công ty đã được lên nas của synology
+
+22. Anh/Chị có sẵn sàng cho thử nghiệm nhỏ nếu phạm vi phù hợp không?
+Lựa chọn: Có thể thử tại một công trình hoặc bộ phận
+Nếu có thể thử: loại công trình/bộ phận, số người dùng và thời điểm phù hợp: Bộ phận quản lý sẽ thử trước, từ 2 đến 4 người dùng, thời điểm chưa rõ
+Ai có thể góp ý và ai quyết định cho dùng thử? Có thể trao đổi khoảng 20 phút mỗi tuần không?: Vũ! Chưa rõ
+
+23. Nếu công cụ hữu ích, công ty có thể duy trì như thế nào?
+Vai trò có thể quản lý tài khoản, hướng dẫn người dùng và tiếp nhận lỗi sau thử nghiệm: Có 1 IT support trong công ty, có thể người này sẽ đảm nhiệm
+Khả năng duy trì chi phí: chưa xác định / cần miễn phí / có ngân sách dự kiến; khoảng ngân sách nếu muốn chia sẻ: chưa xác định
+Yêu cầu về xuất dữ liệu, sao lưu hoặc lấy lại dữ liệu khi ngừng dùng: yêu cầu bắt buộc
+
+24. Còn điều gì nhóm cần biết trước khi đề xuất giải pháp?
+Mối lo, yêu cầu bắt buộc, giai đoạn không nên triển khai hoặc người nên trao đổi thêm: chưa xác định
