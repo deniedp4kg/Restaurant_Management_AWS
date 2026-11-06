@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khảo sát hoạt động và nhu cầu cải thiện quản lý công trình</title><style>
+:root{color-scheme:light;--ink:#17212b;--muted:#52606d;--line:#c9d2d9;--accent:#245b70}
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:32px auto 60px;background:white;padding:48px 60px;border:1px solid #dbe2e7;border-radius:8px}
+h1{font-size:30px;line-height:1.3;max-width:750px;margin:0 0 22px;color:#000}h2{font-size:22px;margin:0 0 12px;color:#000}h3{font-size:17px;line-height:1.5;margin:0 0 8px;color:#000}
+p{margin:0 0 14px}.intro{font-size:17px}.guidance,.hint,.section-intro{color:var(--muted)}.hint{font-size:14px;margin-bottom:12px}.section-intro:empty{display:none}
+section{margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}.question{margin:26px 0 32px}.answer{margin-top:13px}.answer>label{display:block;font-size:14px;margin-bottom:6px}
+textarea{display:block;width:100%;min-height:46px;resize:vertical;border:1px solid #b9c5ce;border-radius:4px;padding:10px 12px;font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#18222c;background:#fff}
+textarea:focus,select:focus{outline:2px solid #377992;outline-offset:2px}fieldset{padding:0;border:0;margin:14px 0}legend{font-size:13px;color:var(--muted);margin-bottom:8px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}.option{display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer}.option input{width:18px;height:18px;flex-shrink:0;margin:4px 0 0;accent-color:var(--accent)}
+.rating-list{border-top:1px solid var(--line)}.rating-row{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}select{max-width:100%;border:1px solid #b9c5ce;border-radius:4px;padding:9px;font:14px "Segoe UI",Arial,sans-serif;background:white}.print-rating{display:none}
+.toolbar{position:sticky;top:0;z-index:2;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}button{font:600 14px "Segoe UI",Arial,sans-serif;padding:10px 16px;background:#245b70;color:#fff;border:1px solid #245b70;border-radius:5px;cursor:pointer}button.secondary{background:white;color:#245b70}.save-note{font-size:13px;max-width:360px;margin:0;color:#52606d}.closing{margin-top:36px}.privacy{font-size:13px;color:#52606d}#status{font-size:13px;color:#245b70;min-height:20px;margin-top:10px}.print-value{display:none}
+@media(max-width:650px){main{margin:0;padding:26px 20px;border:0;border-radius:0}h1{font-size:26px}.choices{grid-template-columns:1fr}.rating-row{grid-template-columns:1fr;gap:6px}.toolbar{position:static}select{width:100%}}
+@media print{@page{size:A4;margin:16mm 17mm}body{background:white;font-size:10.5pt;line-height:1.4}main{max-width:none;margin:0;padding:0;border:0}h1{font-size:21pt;max-width:none}h2{font-size:15pt;break-after:avoid}h3{font-size:11.5pt;break-after:avoid}.intro{font-size:11pt}.toolbar,#status,.privacy{display:none}.guidance,.hint,.section-intro{font-size:9.5pt;color:#333}section{margin-top:20px;padding-top:12px}.question{margin:16px 0;break-inside:avoid}.question:has(.rating-list){break-inside:auto}.answer{margin-top:8px}.answer>label{font-size:9.5pt}.choices{gap:5px 16px}.option{font-size:10pt}.option input{width:13px;height:13px;margin-top:3px}.rating-row{grid-template-columns:1fr 1fr;padding:8px 0;break-inside:avoid;font-size:9.5pt}select{display:none}.print-rating{display:block;font-size:8.5pt}.print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #bbb;padding:4px 0;min-height:25px}textarea{display:none}legend{font-size:9pt}.closing{margin-top:12px;font-size:9.5pt}.section-intro{break-after:avoid}.question[data-number="24"]{break-after:avoid}}
+</style></head><body>
+<div class="toolbar"><button id="save" type="button">Lưu bản đã điền</button><button id="txt" class="secondary" type="button">Xuất câu trả lời</button><button id="print" class="secondary" type="button">In hoặc lưu PDF</button><p class="save-note">Câu trả lời chưa tự lưu. Hãy lưu bản đã điền để tiếp tục sửa hoặc gửi lại cho nhóm.</p></div>
+<main><header><h1>Khảo sát hoạt động và nhu cầu cải thiện quản lý công trình</h1><p class="intro">Kính gửi Anh/Chị, nhóm chúng tôi muốn tìm hiểu cách công ty đang làm việc, những khó khăn thực tế và công việc nên ưu tiên cải thiện. Kết quả sẽ giúp lựa chọn một công cụ nhỏ để nhóm 4 người có thể xây dựng và thử nghiệm trong khoảng 1 tháng. Khảo sát này chưa phải cam kết triển khai toàn bộ hệ thống.</p><p class="guidance">Thời gian dự kiến 25–35 phút. Vui lòng trả lời theo tình hình 3 tháng gần nhất, hoặc công trình gần nhất nếu thời gian đó không có hoạt động. Có thể dùng số ước lượng và ghi rõ; chọn “Chưa rõ” hoặc “Không áp dụng” khi phù hợp. Không cần cung cấp tên khách hàng, giá hợp đồng chính xác hay tài liệu nhạy cảm.</p><p class="privacy">Biểu mẫu hoạt động ngay trên thiết bị, không tự gửi dữ liệu qua mạng. Anh/Chị chủ động lưu và gửi bản trả lời. Có thể in để điền tay.</p><div id="status" role="status" aria-live="polite">Bản câu trả lời đã lưu. Có thể tiếp tục chỉnh sửa và lưu bản mới.</div></header>
+<form id="survey"><section><h2>A Thông tin công ty và cách làm việc</h2><p class="section-intro"></p>
+<article class="question" data-number="1"><h3>1. Anh/Chị đang phụ trách công việc gì trong công ty?</h3>
+<div class="answer"><label for="q1_field0">Tên công ty hoặc tên viết tắt — có thể bỏ trống</label><textarea id="q1_field0" name="q1_field0" rows="1" aria-label="Tên công ty hoặc tên viết tắt — có thể bỏ trống" style="">Công ty thử nghiệm</textarea><div class="print-value" style="min-height: 18px;">Công ty thử nghiệm</div></div>
+<div class="answer"><label for="q1_field1">Vai trò và những việc Anh/Chị trực tiếp phụ trách</label><textarea id="q1_field1" name="q1_field1" rows="2" aria-label="Vai trò và những việc Anh/Chị trực tiếp phụ trách" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="2"><h3>2. Công ty thường nhận những loại công việc và công trình nào?</h3>
+<p class="hint">Chọn các mục phù hợp, bổ sung nếu chưa có trong danh sách.</p>
+<fieldset><legend>Có thể chọn nhiều đáp án</legend><div class="choices">
+<label class="option"><input type="checkbox" name="q2_choice" value="Tổng thầu thi công" style="" checked=""> <span>Tổng thầu thi công</span></label>
+<label class="option"><input type="checkbox" name="q2_choice" value="Thi công một phần hoặc thầu phụ" style=""> <span>Thi công một phần hoặc thầu phụ</span></label>
+<label class="option"><input type="checkbox" name="q2_choice" value="Quản lý hoặc giám sát công trình" style=""> <span>Quản lý hoặc giám sát công trình</span></label>
+<label class="option"><input type="checkbox" name="q2_choice" value="Thiết kế và thi công" style=""> <span>Thiết kế và thi công</span></label>
+<label class="option"><input type="checkbox" name="q2_choice" value="Sửa chữa hoặc cải tạo" style=""> <span>Sửa chữa hoặc cải tạo</span></label>
+</div></fieldset>
+<div class="answer"><label for="q2_field0">Loại công trình thường làm, địa bàn và công việc khác — ví dụ nhà xưởng, kho, nhà ở</label><textarea id="q2_field0" name="q2_field0" rows="2" aria-label="Loại công trình thường làm, địa bàn và công việc khác — ví dụ nhà xưởng, kho, nhà ở" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="3"><h3>3. Quy mô hoạt động hiện tại của công ty như thế nào?</h3>
+<p class="hint">Có thể ghi khoảng ước lượng; không cần cung cấp doanh thu.</p>
+<div class="answer"><label for="q3_field0">Số công trình đang làm cùng lúc; thời gian thường kéo dài của một công trình</label><textarea id="q3_field0" name="q3_field0" rows="1" aria-label="Số công trình đang làm cùng lúc; thời gian thường kéo dài của một công trình" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+<div class="answer"><label for="q3_field1">Số người ở văn phòng; số người ngoài công trường; số tổ đội hoặc nhà thầu phụ thường phối hợp</label><textarea id="q3_field1" name="q3_field1" rows="2" aria-label="Số người ở văn phòng; số người ngoài công trường; số tổ đội hoặc nhà thầu phụ thường phối hợp" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="4"><h3>4. Những ai phụ trách các công việc chính?</h3>
+<p class="hint">Ghi chức danh hoặc bộ phận. Nếu một người kiêm nhiều việc hoặc thuê bên ngoài, vui lòng ghi rõ.</p>
+<div class="answer"><label for="q4_field0">Điều hành công trường và phân công nhân công</label><textarea id="q4_field0" name="q4_field0" rows="1" aria-label="Điều hành công trường và phân công nhân công" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+<div class="answer"><label for="q4_field1">Mua vật tư, theo dõi chi phí và thanh toán</label><textarea id="q4_field1" name="q4_field1" rows="1" aria-label="Mua vật tư, theo dõi chi phí và thanh toán" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+<div class="answer"><label for="q4_field2">Bản vẽ, chất lượng, hồ sơ và làm việc với chủ đầu tư/cơ quan liên quan</label><textarea id="q4_field2" name="q4_field2" rows="1" aria-label="Bản vẽ, chất lượng, hồ sơ và làm việc với chủ đầu tư/cơ quan liên quan" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+</article>
+<article class="question" data-number="5"><h3>5. Thông tin và công việc hiện được ghi nhận, trao đổi ở đâu?</h3>
+<fieldset><legend>Có thể chọn nhiều đáp án</legend><div class="choices">
+<label class="option"><input type="checkbox" name="q5_choice" value="Trao đổi trực tiếp hoặc điện thoại" style=""> <span>Trao đổi trực tiếp hoặc điện thoại</span></label>
+<label class="option"><input type="checkbox" name="q5_choice" value="Zalo hoặc ứng dụng nhắn tin" style=""> <span>Zalo hoặc ứng dụng nhắn tin</span></label>
+<label class="option"><input type="checkbox" name="q5_choice" value="Sổ tay hoặc giấy tờ" style=""> <span>Sổ tay hoặc giấy tờ</span></label>
+<label class="option"><input type="checkbox" name="q5_choice" value="Excel hoặc Word" style=""> <span>Excel hoặc Word</span></label>
+<label class="option"><input type="checkbox" name="q5_choice" value="Email" style=""> <span>Email</span></label>
+<label class="option"><input type="checkbox" name="q5_choice" value="Thư mục dùng chung hoặc lưu trữ trực tuyến" style=""> <span>Thư mục dùng chung hoặc lưu trữ trực tuyến</span></label>
+<label class="option"><input type="checkbox" name="q5_choice" value="Phần mềm chuyên dụng" style=""> <span>Phần mềm chuyên dụng</span></label>
+</div></fieldset>
+<div class="answer"><label for="q5_field0">Công cụ khác; nơi đang giữ thông tin được coi là bản chính hoặc mới nhất</label><textarea id="q5_field0" name="q5_field0" rows="2" aria-label="Công cụ khác; nơi đang giữ thông tin được coi là bản chính hoặc mới nhất" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+</section><section><h2>B Những khó khăn cần ưu tiên</h2><p class="section-intro">Trả lời câu 6 trước khi đọc danh sách ở câu 7 để ghi nhận đúng vấn đề Anh/Chị đang nghĩ đến.</p>
+<article class="question" data-number="6"><h3>6. Gần đây, việc gì khiến Anh/Chị mất thời gian, phải nhắc lại hoặc lo lắng nhiều nhất?</h3>
+<p class="hint">Nêu 1–3 việc bằng cách diễn đạt của Anh/Chị. Nếu chưa thấy vấn đề đáng kể, có thể ghi như vậy.</p>
+<div class="answer"><label for="q6_field0">Những việc gây khó khăn nhất</label><textarea id="q6_field0" name="q6_field0" rows="3" aria-label="Những việc gây khó khăn nhất" style=""></textarea><div class="print-value" style="min-height: 54px;"></div></div>
+</article>
+<article class="question" data-number="7"><h3>7. Mức độ khó khăn trong từng công việc dưới đây là bao nhiêu?</h3>
+<p class="hint">Mỗi dòng chọn một mức. “Chưa rõ” khác với “Không có khó khăn”; “Không áp dụng” nghĩa là công ty không thực hiện công việc này.</p>
+<div class="rating-list">
+<div class="rating-row"><label for="q7_rating0">Nắm tiến độ và tổng hợp báo cáo công trường</label><select id="q7_rating0" name="q7_rating0"><option value="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể" selected="">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Ảnh hưởng đáng kể</span></div>
+<div class="rating-row"><label for="q7_rating1">Giao việc, bàn giao và theo dõi người chịu trách nhiệm</label><select id="q7_rating1" name="q7_rating1"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating2">Lập nhu cầu vật tư và duyệt mua</label><select id="q7_rating2" name="q7_rating2"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating3">So sánh báo giá và chọn nhà cung cấp</label><select id="q7_rating3" name="q7_rating3"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating4">Theo dõi giao nhận, tồn kho và thất thoát vật tư</label><select id="q7_rating4" name="q7_rating4"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating5">Phân công tổ đội, ngày công và nhân công</label><select id="q7_rating5" name="q7_rating5"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating6">Thay đổi bản vẽ, phạm vi hoặc khối lượng phát sinh</label><select id="q7_rating6" name="q7_rating6"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating7">Chất lượng thi công, sai sót và làm lại</label><select id="q7_rating7" name="q7_rating7"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating8">An toàn lao động và ghi nhận sự cố</label><select id="q7_rating8" name="q7_rating8"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating9">Họp, thống nhất quyết định và theo dõi cam kết</label><select id="q7_rating9" name="q7_rating9"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating10">Hồ sơ, giấy phép, nghiệm thu và bàn giao</label><select id="q7_rating10" name="q7_rating10"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+<div class="rating-row"><label for="q7_rating11">Chi phí, tạm ứng, thanh toán và công nợ</label><select id="q7_rating11" name="q7_rating11"><option value="" selected="">Chưa chọn</option><option value="Không có khó khăn">Không có khó khăn</option><option value="Ít ảnh hưởng">Ít ảnh hưởng</option><option value="Ảnh hưởng đáng kể">Ảnh hưởng đáng kể</option><option value="Cản trở nghiêm trọng">Cản trở nghiêm trọng</option><option value="Chưa rõ">Chưa rõ</option><option value="Không áp dụng">Không áp dụng</option></select><span class="print-rating">Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng</span></div>
+</div>
+</article>
+<article class="question" data-number="8"><h3>8. Trong các khó khăn trên, ba việc nào cần xử lý trước?</h3>
+<p class="hint">Xếp theo mức ưu tiên. Có thể ghi dưới ba việc; chưa cần nghĩ đến phần mềm.</p>
+<div class="answer"><label for="q8_field0">Ưu tiên 1 và lý do</label><textarea id="q8_field0" name="q8_field0" rows="2" aria-label="Ưu tiên 1 và lý do" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q8_field1">Ưu tiên 2 và lý do</label><textarea id="q8_field1" name="q8_field1" rows="1" aria-label="Ưu tiên 2 và lý do" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+<div class="answer"><label for="q8_field2">Ưu tiên 3 và lý do</label><textarea id="q8_field2" name="q8_field2" rows="1" aria-label="Ưu tiên 3 và lý do" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+</article>
+</section><section><h2>C Làm rõ một vấn đề thực tế</h2><p class="section-intro">Chỉ chọn vấn đề ưu tiên số 1 ở câu 8 để trả lời phần này. Nếu chưa có vấn đề rõ ràng, có thể bỏ qua và chuyển sang phần D.</p>
+<article class="question" data-number="9"><h3>9. Lần gần nhất vấn đề này xảy ra là khi nào và chuyện gì đã diễn ra?</h3>
+<p class="hint">Ví dụ thực tế sẽ hữu ích hơn nhận xét chung. Có thể dùng tên “Công trình A” thay cho tên thật.</p>
+<div class="answer"><label for="q9_field0">Thời điểm và bối cảnh</label><textarea id="q9_field0" name="q9_field0" rows="1" aria-label="Thời điểm và bối cảnh" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+<div class="answer"><label for="q9_field1">Việc đáng lẽ phải xảy ra; việc thực tế đã xảy ra; ai hoặc bộ phận nào bị ảnh hưởng</label><textarea id="q9_field1" name="q9_field1" rows="3" aria-label="Việc đáng lẽ phải xảy ra; việc thực tế đã xảy ra; ai hoặc bộ phận nào bị ảnh hưởng" style="">Thông tin thử nghiệm
+Dòng thứ hai có dấu tiếng Việt.</textarea><div class="print-value" style="min-height: 54px;">Thông tin thử nghiệm
+Dòng thứ hai có dấu tiếng Việt.</div></div>
+</article>
+<article class="question" data-number="10"><h3>10. Vấn đề tương tự xảy ra thường xuyên đến mức nào?</h3>
+<p class="hint">Chọn một mức; nếu mới có một lần, vui lòng ghi rõ.</p>
+<fieldset><legend>Chọn một đáp án</legend><div class="choices">
+<label class="option"><input type="radio" name="q10_choice" value="Gần như hằng ngày" style=""> <span>Gần như hằng ngày</span></label>
+<label class="option"><input type="radio" name="q10_choice" value="Vài lần mỗi tuần" style=""> <span>Vài lần mỗi tuần</span></label>
+<label class="option"><input type="radio" name="q10_choice" value="Vài lần mỗi tháng" style=""> <span>Vài lần mỗi tháng</span></label>
+<label class="option"><input type="radio" name="q10_choice" value="Thỉnh thoảng theo giai đoạn công trình" style=""> <span>Thỉnh thoảng theo giai đoạn công trình</span></label>
+<label class="option"><input type="radio" name="q10_choice" value="Mới xảy ra một lần" style=""> <span>Mới xảy ra một lần</span></label>
+<label class="option"><input type="radio" name="q10_choice" value="Chưa rõ" style=""> <span>Chưa rõ</span></label>
+</div></fieldset>
+<div class="answer"><label for="q10_field0">Số lần ước lượng trong 3 tháng hoặc trong công trình gần nhất, nếu biết</label><textarea id="q10_field0" name="q10_field0" rows="1" aria-label="Số lần ước lượng trong 3 tháng hoặc trong công trình gần nhất, nếu biết" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+</article>
+<article class="question" data-number="11"><h3>11. Vấn đề gây hậu quả cụ thể gì?</h3>
+<p class="hint">Ghi số thực tế nếu có, nếu không có thể ước lượng hoặc ghi “Chưa rõ”. Không cần cố gắng quy đổi tất cả sang tiền.</p>
+<div class="answer"><label for="q11_field0">Thời gian mất thêm hoặc số ngày chậm; những người phải tham gia xử lý</label><textarea id="q11_field0" name="q11_field0" rows="2" aria-label="Thời gian mất thêm hoặc số ngày chậm; những người phải tham gia xử lý" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q11_field1">Chi phí phát sinh, làm lại, tranh cãi, chất lượng hoặc hậu quả khác</label><textarea id="q11_field1" name="q11_field1" rows="2" aria-label="Chi phí phát sinh, làm lại, tranh cãi, chất lượng hoặc hậu quả khác" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q11_field2">Cơ sở ước lượng — ví dụ tin nhắn, nhật ký, hóa đơn, kinh nghiệm; có thể ghi “Chưa có số liệu”</label><textarea id="q11_field2" name="q11_field2" rows="1" aria-label="Cơ sở ước lượng — ví dụ tin nhắn, nhật ký, hóa đơn, kinh nghiệm; có thể ghi “Chưa có số liệu”" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+</article>
+<article class="question" data-number="12"><h3>12. Công việc này hiện đi qua những bước và những người nào?</h3>
+<p class="hint">Mô tả từ lúc phát sinh đến lúc hoàn tất. Với mỗi bước, ghi: ai làm → nhận thông tin từ đâu → chuyển cho ai hoặc lưu ở đâu. Đánh dấu bước hay phải chờ hoặc làm lại.</p>
+<div class="answer"><label for="q12_field0">Các bước hiện tại, bao gồm người kiểm tra hoặc phê duyệt</label><textarea id="q12_field0" name="q12_field0" rows="5" aria-label="Các bước hiện tại, bao gồm người kiểm tra hoặc phê duyệt" style=""></textarea><div class="print-value" style="min-height: 90px;"></div></div>
+</article>
+<article class="question" data-number="13"><h3>13. Công ty đang xử lý tình huống này bằng cách nào, và vì sao nó vẫn xảy ra?</h3>
+<p class="hint">Phân biệt điều đã biết với suy đoán. Nguyên nhân có thể liên quan thông tin, trách nhiệm, quy trình, nhân lực, đối tác hoặc yếu tố khác.</p>
+<div class="answer"><label for="q13_field0">Cách xử lý hiện tại; phần nào đang hoạt động tốt và cần giữ lại</label><textarea id="q13_field0" name="q13_field0" rows="2" aria-label="Cách xử lý hiện tại; phần nào đang hoạt động tốt và cần giữ lại" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q13_field1">Nguyên nhân Anh/Chị cho là chính; bằng chứng hoặc điều cần tìm hiểu thêm</label><textarea id="q13_field1" name="q13_field1" rows="2" aria-label="Nguyên nhân Anh/Chị cho là chính; bằng chứng hoặc điều cần tìm hiểu thêm" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="14"><h3>14. Nếu có thông tin sớm hơn, Anh/Chị cần biết điều gì để quyết định hoặc xử lý?</h3>
+<div class="answer"><label for="q14_field0">Thông tin cần biết, ai có thông tin đó và cần nhận vào thời điểm nào</label><textarea id="q14_field0" name="q14_field0" rows="2" aria-label="Thông tin cần biết, ai có thông tin đó và cần nhận vào thời điểm nào" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q14_field1">Nếu chỉ thay đổi quy trình hoặc phân công rõ hơn, vấn đề đã giảm được chưa? Vì sao?</label><textarea id="q14_field1" name="q14_field1" rows="2" aria-label="Nếu chỉ thay đổi quy trình hoặc phân công rõ hơn, vấn đề đã giảm được chưa? Vì sao?" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+</section><section><h2>D Kết quả mong muốn và giới hạn</h2><p class="section-intro"></p>
+<article class="question" data-number="15"><h3>15. Nếu chỉ cải thiện một công việc trong tháng tới, Anh/Chị chọn việc nào?</h3>
+<p class="hint">Có thể chọn “Chưa cần công cụ mới”. Ưu tiên mô tả kết quả mong muốn, chưa cần nêu tên phần mềm hay công nghệ.</p>
+<div class="answer"><label for="q15_field0">Công việc được chọn và điều cần tốt hơn so với hiện tại</label><textarea id="q15_field0" name="q15_field0" rows="2" aria-label="Công việc được chọn và điều cần tốt hơn so với hiện tại" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q15_field1">Những việc chưa cần đưa vào giai đoạn đầu; điều đang làm tốt cần giữ nguyên</label><textarea id="q15_field1" name="q15_field1" rows="2" aria-label="Những việc chưa cần đưa vào giai đoạn đầu; điều đang làm tốt cần giữ nguyên" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="16"><h3>16. Sau 2–4 tuần dùng thử, dấu hiệu nào cho thấy công cụ có ích?</h3>
+<p class="hint">Chọn 1–2 cách đo đơn giản, ví dụ thời gian lập báo cáo hoặc số yêu cầu bị bỏ sót. Mục tiêu do Anh/Chị đề xuất; chưa có số gốc thì ghi “Cần đo trước”.</p>
+<div class="answer"><label for="q16_field0">Cách đo thứ nhất — hiện tại / mức mong muốn / người có thể xác nhận</label><textarea id="q16_field0" name="q16_field0" rows="2" aria-label="Cách đo thứ nhất — hiện tại / mức mong muốn / người có thể xác nhận" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q16_field1">Cách đo thứ hai, nếu cần — hiện tại / mức mong muốn / người có thể xác nhận</label><textarea id="q16_field1" name="q16_field1" rows="2" aria-label="Cách đo thứ hai, nếu cần — hiện tại / mức mong muốn / người có thể xác nhận" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="17"><h3>17. Ai cần nhập, kiểm tra, duyệt và xem thông tin của công việc được chọn?</h3>
+<p class="hint">Ghi theo chức danh hoặc bộ phận. Nêu riêng quyền của chủ đầu tư, nhà cung cấp và nhà thầu phụ nếu cần.</p>
+<div class="answer"><label for="q17_field0">Người nhập; người kiểm tra hoặc duyệt; người chỉ cần xem</label><textarea id="q17_field0" name="q17_field0" rows="2" aria-label="Người nhập; người kiểm tra hoặc duyệt; người chỉ cần xem" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q17_field1">Thông tin nào chỉ một số người được xem? Có cần lưu lịch sử thay đổi hoặc phê duyệt không?</label><textarea id="q17_field1" name="q17_field1" rows="2" aria-label="Thông tin nào chỉ một số người được xem? Có cần lưu lịch sử thay đổi hoặc phê duyệt không?" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+</section><section><h2>E Điều kiện để có thể áp dụng</h2><p class="section-intro">Phần này giúp lựa chọn giải pháp vừa sức và tránh tạo thêm việc nhập liệu cho công ty.</p>
+<article class="question" data-number="18"><h3>18. Những người trực tiếp sử dụng có điều kiện cập nhật thông tin thế nào?</h3>
+<fieldset><legend>Có thể chọn nhiều đáp án</legend><div class="choices">
+<label class="option"><input type="checkbox" name="q18_choice" value="Chủ yếu dùng điện thoại" style=""> <span>Chủ yếu dùng điện thoại</span></label>
+<label class="option"><input type="checkbox" name="q18_choice" value="Có máy tính tại văn phòng" style=""> <span>Có máy tính tại văn phòng</span></label>
+<label class="option"><input type="checkbox" name="q18_choice" value="Có máy tính tại công trường" style=""> <span>Có máy tính tại công trường</span></label>
+<label class="option"><input type="checkbox" name="q18_choice" value="Mạng ổn định" style=""> <span>Mạng ổn định</span></label>
+<label class="option"><input type="checkbox" name="q18_choice" value="Mạng yếu hoặc có lúc mất mạng" style=""> <span>Mạng yếu hoặc có lúc mất mạng</span></label>
+<label class="option"><input type="checkbox" name="q18_choice" value="Chưa rõ" style=""> <span>Chưa rõ</span></label>
+</div></fieldset>
+<div class="answer"><label for="q18_field0">Vai trò nào sẽ cập nhật; khi nào thuận tiện; có thể dành khoảng bao nhiêu phút mỗi ngày?</label><textarea id="q18_field0" name="q18_field0" rows="2" aria-label="Vai trò nào sẽ cập nhật; khi nào thuận tiện; có thể dành khoảng bao nhiêu phút mỗi ngày?" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q18_field1">Ngôn ngữ, kỹ năng sử dụng, ảnh/giọng nói hoặc yêu cầu thuận tiện khác</label><textarea id="q18_field1" name="q18_field1" rows="1" aria-label="Ngôn ngữ, kỹ năng sử dụng, ảnh/giọng nói hoặc yêu cầu thuận tiện khác" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+</article>
+<article class="question" data-number="19"><h3>19. Công ty đã từng thử thay đổi cách quản lý hoặc sử dụng công cụ nào chưa?</h3>
+<fieldset><legend>Chọn một đáp án</legend><div class="choices">
+<label class="option"><input type="radio" name="q19_choice" value="Chưa từng thử" style=""> <span>Chưa từng thử</span></label>
+<label class="option"><input type="radio" name="q19_choice" value="Đã thử và vẫn đang dùng" style=""> <span>Đã thử và vẫn đang dùng</span></label>
+<label class="option"><input type="radio" name="q19_choice" value="Đã thử nhưng dừng hoặc ít người dùng" style=""> <span>Đã thử nhưng dừng hoặc ít người dùng</span></label>
+<label class="option"><input type="radio" name="q19_choice" value="Chưa rõ" style=""> <span>Chưa rõ</span></label>
+</div></fieldset>
+<div class="answer"><label for="q19_field0">Nếu đã thử: công cụ/cách làm, điều hữu ích và lý do chưa đáp ứng hoặc bị bỏ</label><textarea id="q19_field0" name="q19_field0" rows="2" aria-label="Nếu đã thử: công cụ/cách làm, điều hữu ích và lý do chưa đáp ứng hoặc bị bỏ" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="20"><h3>20. Điều gì có thể khiến nhân viên khó sử dụng một công cụ mới?</h3>
+<p class="hint">Chọn các lý do thực sự phù hợp; không mặc định nhân viên cần thay đổi.</p>
+<fieldset><legend>Có thể chọn nhiều đáp án</legend><div class="choices">
+<label class="option"><input type="checkbox" name="q20_choice" value="Phải nhập lại thông tin đã có ở nơi khác" style=""> <span>Phải nhập lại thông tin đã có ở nơi khác</span></label>
+<label class="option"><input type="checkbox" name="q20_choice" value="Thao tác khó hoặc mất nhiều thời gian" style=""> <span>Thao tác khó hoặc mất nhiều thời gian</span></label>
+<label class="option"><input type="checkbox" name="q20_choice" value="Không rõ ai chịu trách nhiệm cập nhật" style=""> <span>Không rõ ai chịu trách nhiệm cập nhật</span></label>
+<label class="option"><input type="checkbox" name="q20_choice" value="Chưa thấy lợi ích cho người trực tiếp sử dụng" style=""> <span>Chưa thấy lợi ích cho người trực tiếp sử dụng</span></label>
+<label class="option"><input type="checkbox" name="q20_choice" value="Không đủ thiết bị hoặc kết nối" style=""> <span>Không đủ thiết bị hoặc kết nối</span></label>
+<label class="option"><input type="checkbox" name="q20_choice" value="Lo ngại ai được xem dữ liệu" style=""> <span>Lo ngại ai được xem dữ liệu</span></label>
+<label class="option"><input type="checkbox" name="q20_choice" value="Thiếu người hướng dẫn và hỗ trợ" style=""> <span>Thiếu người hướng dẫn và hỗ trợ</span></label>
+<label class="option"><input type="checkbox" name="q20_choice" value="Chưa thấy trở ngại đáng kể" style=""> <span>Chưa thấy trở ngại đáng kể</span></label>
+</div></fieldset>
+<div class="answer"><label for="q20_field0">Trở ngại khác và thay đổi nào sẽ giúp việc áp dụng dễ hơn</label><textarea id="q20_field0" name="q20_field0" rows="2" aria-label="Trở ngại khác và thay đổi nào sẽ giúp việc áp dụng dễ hơn" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="21"><h3>21. Công ty có thể cung cấp loại dữ liệu mẫu nào để nhóm tìm hiểu?</h3>
+<p class="hint">Chỉ ghi loại tài liệu ở bước này, chưa cần gửi. Có thể che tên, số tiền và thông tin nhạy cảm; hoặc dùng mẫu trống/dữ liệu giả.</p>
+<fieldset><legend>Có thể chọn nhiều đáp án</legend><div class="choices">
+<label class="option"><input type="checkbox" name="q21_choice" value="Báo cáo hoặc nhật ký công trường" style=""> <span>Báo cáo hoặc nhật ký công trường</span></label>
+<label class="option"><input type="checkbox" name="q21_choice" value="Phiếu yêu cầu vật tư và báo giá" style=""> <span>Phiếu yêu cầu vật tư và báo giá</span></label>
+<label class="option"><input type="checkbox" name="q21_choice" value="Bảng giao nhận hoặc tồn kho" style=""> <span>Bảng giao nhận hoặc tồn kho</span></label>
+<label class="option"><input type="checkbox" name="q21_choice" value="Biên bản họp và danh sách giao việc" style=""> <span>Biên bản họp và danh sách giao việc</span></label>
+<label class="option"><input type="checkbox" name="q21_choice" value="Bảng nhân công hoặc phân công tổ đội" style=""> <span>Bảng nhân công hoặc phân công tổ đội</span></label>
+<label class="option"><input type="checkbox" name="q21_choice" value="Danh mục hồ sơ hoặc biểu mẫu" style=""> <span>Danh mục hồ sơ hoặc biểu mẫu</span></label>
+<label class="option"><input type="checkbox" name="q21_choice" value="Chỉ có thể cung cấp mẫu trống/dữ liệu giả" style=""> <span>Chỉ có thể cung cấp mẫu trống/dữ liệu giả</span></label>
+<label class="option"><input type="checkbox" name="q21_choice" value="Chưa thể chia sẻ" style=""> <span>Chưa thể chia sẻ</span></label>
+</div></fieldset>
+<div class="answer"><label for="q21_field0">Ai có thể cho phép sử dụng dữ liệu? Thông tin nào không được đưa lên hệ thống trực tuyến?</label><textarea id="q21_field0" name="q21_field0" rows="2" aria-label="Ai có thể cho phép sử dụng dữ liệu? Thông tin nào không được đưa lên hệ thống trực tuyến?" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="22"><h3>22. Anh/Chị có sẵn sàng cho thử nghiệm nhỏ nếu phạm vi phù hợp không?</h3>
+<p class="hint">Chọn một mức. Việc trả lời không tạo cam kết mua hoặc triển khai.</p>
+<fieldset><legend>Chọn một đáp án</legend><div class="choices">
+<label class="option"><input type="radio" name="q22_choice" value="Có thể thử tại một công trình hoặc bộ phận" style=""> <span>Có thể thử tại một công trình hoặc bộ phận</span></label>
+<label class="option"><input type="radio" name="q22_choice" value="Có thể xem bản mẫu và góp ý, chưa dùng dữ liệu thật" style=""> <span>Có thể xem bản mẫu và góp ý, chưa dùng dữ liệu thật</span></label>
+<label class="option"><input type="radio" name="q22_choice" value="Cần trao đổi nội bộ trước" style=""> <span>Cần trao đổi nội bộ trước</span></label>
+<label class="option"><input type="radio" name="q22_choice" value="Chưa phù hợp thời điểm này" style=""> <span>Chưa phù hợp thời điểm này</span></label>
+</div></fieldset>
+<div class="answer"><label for="q22_field0">Nếu có thể thử: loại công trình/bộ phận, số người dùng và thời điểm phù hợp</label><textarea id="q22_field0" name="q22_field0" rows="2" aria-label="Nếu có thể thử: loại công trình/bộ phận, số người dùng và thời điểm phù hợp" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q22_field1">Ai có thể góp ý và ai quyết định cho dùng thử? Có thể trao đổi khoảng 20 phút mỗi tuần không?</label><textarea id="q22_field1" name="q22_field1" rows="2" aria-label="Ai có thể góp ý và ai quyết định cho dùng thử? Có thể trao đổi khoảng 20 phút mỗi tuần không?" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+</article>
+<article class="question" data-number="23"><h3>23. Nếu công cụ hữu ích, công ty có thể duy trì như thế nào?</h3>
+<p class="hint">Có thể bỏ trống nếu chưa xác định. Chi phí ở đây là vận hành và hỗ trợ sau thử nghiệm, không phải báo giá từ nhóm.</p>
+<div class="answer"><label for="q23_field0">Vai trò có thể quản lý tài khoản, hướng dẫn người dùng và tiếp nhận lỗi sau thử nghiệm</label><textarea id="q23_field0" name="q23_field0" rows="2" aria-label="Vai trò có thể quản lý tài khoản, hướng dẫn người dùng và tiếp nhận lỗi sau thử nghiệm" style=""></textarea><div class="print-value" style="min-height: 36px;"></div></div>
+<div class="answer"><label for="q23_field1">Khả năng duy trì chi phí: chưa xác định / cần miễn phí / có ngân sách dự kiến; khoảng ngân sách nếu muốn chia sẻ</label><textarea id="q23_field1" name="q23_field1" rows="1" aria-label="Khả năng duy trì chi phí: chưa xác định / cần miễn phí / có ngân sách dự kiến; khoảng ngân sách nếu muốn chia sẻ" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+<div class="answer"><label for="q23_field2">Yêu cầu về xuất dữ liệu, sao lưu hoặc lấy lại dữ liệu khi ngừng dùng</label><textarea id="q23_field2" name="q23_field2" rows="1" aria-label="Yêu cầu về xuất dữ liệu, sao lưu hoặc lấy lại dữ liệu khi ngừng dùng" style=""></textarea><div class="print-value" style="min-height: 18px;"></div></div>
+</article>
+<article class="question" data-number="24"><h3>24. Còn điều gì nhóm cần biết trước khi đề xuất giải pháp?</h3>
+<div class="answer"><label for="q24_field0">Mối lo, yêu cầu bắt buộc, giai đoạn không nên triển khai hoặc người nên trao đổi thêm</label><textarea id="q24_field0" name="q24_field0" rows="3" aria-label="Mối lo, yêu cầu bắt buộc, giai đoạn không nên triển khai hoặc người nên trao đổi thêm" style=""></textarea><div class="print-value" style="min-height: 54px;"></div></div>
+</article>
+</section></form><p class="closing">Cảm ơn Anh/Chị đã dành thời gian. Sau khảo sát, nhóm sẽ tổng hợp lại vấn đề ưu tiên, người sử dụng và kết quả mong muốn để Anh/Chị xác nhận trước khi đề xuất phạm vi xây dựng.</p></main><script>
+let dirty=false;
+const form=document.getElementById('survey');
+const status=document.getElementById('status');
+function syncPrint(){
+  form.querySelectorAll('textarea').forEach(el=>{let p=el.nextElementSibling;if(!p||!p.classList.contains('print-value')){p=document.createElement('div');p.className='print-value';el.after(p)}p.textContent=el.value;p.style.minHeight=(Number(el.rows)*18)+'px';});
+  form.querySelectorAll('select').forEach(el=>{const span=el.nextElementSibling;span.textContent=el.value||'Không khó / Ít / Đáng kể / Nghiêm trọng / Chưa rõ / Không áp dụng';});
+}
+form.addEventListener('input',()=>{dirty=true;status.textContent='Có thay đổi chưa lưu. Hãy lưu bản đã điền trước khi đóng trang.';syncPrint();});
+window.addEventListener('beforeprint',syncPrint);
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+function download(name,content,type){const blob=new Blob([content],{type});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+document.getElementById('save').addEventListener('click',()=>{
+  syncPrint();
+  const copy=document.documentElement.cloneNode(true);
+  copy.querySelectorAll('textarea').forEach(el=>{el.textContent=document.getElementById(el.id).value;});
+  const originalInputs=[...form.querySelectorAll('input')];
+  copy.querySelectorAll('#survey input').forEach((el,i)=>{if(originalInputs[i].checked)el.setAttribute('checked','');else el.removeAttribute('checked');});
+  copy.querySelectorAll('select').forEach(el=>{const v=document.getElementById(el.id).value;[...el.options].forEach(o=>{if(o.value===v)o.setAttribute('selected','');else o.removeAttribute('selected');});});
+  copy.querySelector('#status').textContent='Bản câu trả lời đã lưu. Có thể tiếp tục chỉnh sửa và lưu bản mới.';
+  download('Khao-sat-da-dien.html','<!doctype html>\n'+copy.outerHTML,'text/html;charset=utf-8');dirty=false;status.textContent='Đã tạo bản tải xuống. Kiểm tra thư mục tải xuống trước khi đóng trang.';
+});
+document.getElementById('txt').addEventListener('click',()=>{
+  const lines=[document.title,'Ngày xuất: '+new Date().toLocaleDateString('vi-VN'),''];
+  form.querySelectorAll('section').forEach(s=>{lines.push(s.querySelector('h2').textContent,'');s.querySelectorAll('.question').forEach(q=>{lines.push(q.querySelector('h3').textContent);const checks=[...q.querySelectorAll('input:checked')].map(e=>e.value);if(q.querySelector('input'))lines.push('Lựa chọn: '+(checks.join('; ')||'Chưa trả lời'));q.querySelectorAll('select,textarea').forEach(e=>{lines.push(q.querySelector('label[for="'+e.id+'"]').textContent+': '+(e.value.trim()||'Chưa trả lời'));});lines.push('');});});
+  download('Cau-tra-loi-khao-sat.txt','\uFEFF'+lines.join('\n'),'text/plain;charset=utf-8');status.textContent='Đã xuất câu trả lời dạng văn bản. Dùng nút Lưu bản đã điền nếu muốn tiếp tục sửa sau.';
+});
+document.getElementById('print').addEventListener('click',()=>{syncPrint();window.print();});
+syncPrint();
+</script></body></html>

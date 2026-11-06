@@ -1,0 +1,12 @@
+aws_region          = "ap-southeast-1"
+project_name        = "securetable"
+environment         = "dev"
+budget_limit_amount = "10.0"
+alert_emails        = ["devsecops.securetable@example.com"]
+
+# Keep false during development to protect $10 budget. Set to true during Pentest & Demo.
+enable_waf          = false
+waf_rate_limit      = 100
+
+throttling_rate_limit  = 50
+throttling_burst_limit = 100
