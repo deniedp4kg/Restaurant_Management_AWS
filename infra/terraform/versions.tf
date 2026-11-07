@@ -17,7 +17,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "SmartKitchen-Inventory"
+      Project     = "SecureTable"
       Environment = var.environment
       ManagedBy   = "Terraform"
       Owner       = "Thanh-DevSecOps"

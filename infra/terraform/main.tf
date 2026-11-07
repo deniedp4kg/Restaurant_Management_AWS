@@ -24,16 +24,20 @@ module "budgets" {
 
 # 3. Amazon DynamoDB Module (5 Pay-Per-Request tables + GSI for Orders + AWS-Owned Encryption + PITR)
 module "dynamodb" {
-  source       = "./modules/dynamodb"
-  project_name = var.project_name
-  environment  = var.environment
+  source              = "./modules/dynamodb"
+  project_name        = var.project_name
+  environment         = var.environment
+  deletion_protection = var.dynamodb_deletion_protection
 }
 
-# 4. Amazon Cognito Module (User Pool, 4 Groups: OWNER, MANAGER, STAFF, KITCHEN, Web Client)
+# 4. Amazon Cognito Module (User Pool, MFA bắt buộc, chỉ admin tạo user, nhóm RBAC theo var.user_groups)
 module "cognito" {
-  source       = "./modules/cognito"
-  project_name = var.project_name
-  environment  = var.environment
+  source                      = "./modules/cognito"
+  project_name                = var.project_name
+  environment                 = var.environment
+  user_groups                 = var.user_groups
+  enable_threat_protection    = var.enable_cognito_threat_protection
+  refresh_token_validity_days = var.refresh_token_validity_days
 }
 
 # 5. Amazon API Gateway Module (REST API with Cognito Authorizer, CORS, Throttling & Healthcheck)
@@ -44,6 +48,9 @@ module "apigateway" {
   cognito_user_pool_arn  = module.cognito.user_pool_arn
   throttling_rate_limit  = var.throttling_rate_limit
   throttling_burst_limit = var.throttling_burst_limit
+  cors_allow_origin      = var.cors_allow_origin
+  enable_access_logs     = var.enable_api_access_logs
+  log_retention_days     = var.log_retention_days
 }
 
 # 6. S3 & CloudFront Module (Frontend App + Media Assets + Sensitive Backup with Glacier Lifecycle)

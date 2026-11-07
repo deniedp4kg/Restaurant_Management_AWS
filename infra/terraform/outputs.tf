@@ -35,6 +35,11 @@ output "cognito_web_client_id" {
   value       = module.cognito.web_client_id
 }
 
+output "cognito_groups" {
+  description = "Tên các nhóm Cognito dùng trong @require_roles"
+  value       = module.cognito.group_names
+}
+
 output "cognito_user_pool_endpoint" {
   description = "Cognito User Pool Endpoint"
   value       = module.cognito.user_pool_endpoint

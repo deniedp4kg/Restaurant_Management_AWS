@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     SecureTable Automated Deployment, Live AWS Verification and Smoke Test Script
 .DESCRIPTION
@@ -92,21 +92,46 @@ Push-Location $tfDir
 
 try {
     Print-Step "2. Khoi tao Terraform Modules va Providers..."
-    terraform init -backend=false
+    terraform init -backend=false -input=false
+    if ($LASTEXITCODE -ne 0) {
+        Print-ErrorMsg "terraform init that bai (mang/provider). Dung lai truoc khi apply."
+        exit $LASTEXITCODE
+    }
+
+    # [Review 2026-11-05] Chan deploy khi chua khai bao email that cho SNS/Budgets
+    $tfvarsPath = Join-Path (Get-Location) "terraform.tfvars"
+    if (-not (Test-Path $tfvarsPath)) {
+        Print-ErrorMsg "Chua co file infra/terraform/terraform.tfvars."
+        Write-Host "  Copy terraform.tfvars.example -> terraform.tfvars va dien alert_emails bang email that." -ForegroundColor Yellow
+        exit 1
+    }
+    $tfvarsText = Get-Content $tfvarsPath -Raw
+    if ($tfvarsText -match '(?m)^\s*alert_emails\s*=.*(example\.com|ban-hay-thay-email-that)') {
+        Print-ErrorMsg "alert_emails trong terraform.tfvars van la email mau. Hay doi sang email that (de nhan canh bao chi phi)."
+        exit 1
+    }
 
     $wafValue = if ($EnableWaf) { "true" } else { "false" }
     if ($EnableWaf) {
-        Print-Warning "CHE DO WAF DANG BAT (Chi phi ~$9/thang). Dung cho Pentest hoac Demo."
+        Print-Warning "CHE DO WAF DANG BAT (Chi phi ~`$9/thang). Dung cho Pentest hoac Demo."
     } else {
-        Print-Success "CHE DO TIET KIEM BAT: WAF = FALSE (Bao ve ngan sach $10)."
+        Print-Success "CHE DO TIET KIEM BAT: WAF = FALSE (Bao ve ngan sach `$10)."
     }
 
-    Print-Step "3. Tien hanh Deploy ha tang len AWS (terraform apply)..."
-    terraform apply -var="enable_waf=$wafValue" -auto-approve
-
+    Print-Step "3. Lap ke hoach (terraform plan) va Deploy ha tang len AWS (terraform apply)..."
+    $planFile = "securetable.tfplan"
+    terraform plan -input=false -var="enable_waf=$wafValue" -out="$planFile"
     if ($LASTEXITCODE -ne 0) {
-        Print-ErrorMsg "Terraform Apply that bai! Vui long kiem tra lai quyen han IAM."
+        Print-ErrorMsg "Terraform Plan that bai! Kiem tra loi cu phap/bien/quyen IAM o tren."
         exit $LASTEXITCODE
+    }
+    terraform apply -input=false "$planFile"
+    $applyExit = $LASTEXITCODE
+    Remove-Item $planFile -Force -ErrorAction SilentlyContinue
+
+    if ($applyExit -ne 0) {
+        Print-ErrorMsg "Terraform Apply that bai! Vui long kiem tra lai quyen han IAM."
+        exit $applyExit
     }
     Print-Success "Terraform apply hoan tat thanh cong!"
 
@@ -224,26 +249,48 @@ try {
             if ($LASTEXITCODE -eq 0 -and $grpRaw) {
                 $groups = $grpRaw | ConvertFrom-Json
                 $groupNames = ($groups.Groups | ForEach-Object { $_.GroupName }) -join ", "
-                Write-Host "      • 4 User Groups : $groupNames" -ForegroundColor Green
+                Write-Host "      • $(@($groups.Groups).Count) User Groups : $groupNames" -ForegroundColor Green
             }
         } catch {
             Write-Host "      • Cognito Pool  : $userPoolId [FAIL TO QUERY]" -ForegroundColor Red
         }
 
-        # Verify S3 Buckets
+        # [Review 2026-11-05] Kiem tra THAT tren AWS thay vi in chu xanh co dinh
+        function Test-AwsCall ([string]$label, [scriptblock]$call) {
+            try {
+                $out = & $call 2>$null
+                if ($LASTEXITCODE -eq 0) {
+                    Write-Host ("      • {0,-18}: OK {1}" -f $label, $out) -ForegroundColor Green
+                    return $true
+                }
+            } catch {}
+            Write-Host ("      • {0,-18}: KHONG XAC MINH DUOC" -f $label) -ForegroundColor Red
+            $script:auditFailures++
+            return $false
+        }
+        $script:auditFailures = 0
+
         Write-Host "`n  [+] Kiem tra 3 S3 Buckets (Separation of Concerns):" -ForegroundColor White
-        Write-Host "      • Frontend Web  : $s3Frontend [PRIVATE / SSE-S3 / CLOUDFRONT OAC]" -ForegroundColor Green
-        Write-Host "      • Media Assets  : $s3Assets [PRIVATE / SSE-S3 / CLOUDFRONT OAC]" -ForegroundColor Green
-        Write-Host "      • Sensitive Backup: $s3Backup [STRICT PRIVATE / GLACIER 90-DAY LIFECYCLE]" -ForegroundColor Green
+        foreach ($b in @($s3Frontend, $s3Assets, $s3Backup)) {
+            [void](Test-AwsCall "S3 $($b.Split('-')[1])" { aws s3api get-public-access-block --bucket $b --region $region --query "PublicAccessBlockConfiguration.RestrictPublicBuckets" --output text })
+        }
 
-        # Verify Amazon SNS
         Write-Host "`n  [+] Kiem tra Amazon SNS Alerting Topic:" -ForegroundColor White
-        Write-Host "      • Topic Name    : $snsTopicName [ACTIVE / EMAIL NOTIFICATIONS]" -ForegroundColor Green
-        Write-Host "      • Topic ARN     : $snsTopicArn" -ForegroundColor Green
+        [void](Test-AwsCall "SNS subscriptions" { aws sns get-topic-attributes --topic-arn $snsTopicArn --region $region --query "Attributes.SubscriptionsConfirmed" --output text })
+        Write-Host "      (Neu SubscriptionsConfirmed = 0: mo email va bam 'Confirm subscription' cua AWS)" -ForegroundColor Yellow
 
-        # Verify API Gateway
         Write-Host "`n  [+] Kiem tra API Gateway Stage:" -ForegroundColor White
-        Write-Host "      • Stage 'dev'   : Active [Rate Limit: 50 RPS | Burst: 100 RPS]" -ForegroundColor Green
+        $apiId = ([uri]$apiUrl).Host.Split('.')[0]
+        $stageName = ([uri]$apiUrl).AbsolutePath.Trim('/')
+        [void](Test-AwsCall "API stage" { aws apigateway get-stage --rest-api-id $apiId --stage-name $stageName --region $region --query "stageName" --output text })
+
+        Write-Host "`n  [+] Kiem tra CloudFront Distribution:" -ForegroundColor White
+        [void](Test-AwsCall "CloudFront" { aws cloudfront get-distribution --id $cfDistId --query "Distribution.Status" --output text })
+        Write-Host "      (Status 'InProgress' la binh thuong trong 5-15 phut dau)" -ForegroundColor Gray
+
+        if ($script:auditFailures -gt 0) {
+            Print-Warning "Co $($script:auditFailures) muc khong xac minh duoc tren AWS. Xem lai quyen IAM hoac cho vai phut roi chay lai."
+        }
     } else {
         Print-Warning "Bo qua buoc kiem tra truc tiep vi chua co AWS CLI."
     }
