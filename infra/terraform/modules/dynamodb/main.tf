@@ -1,3 +1,9 @@
+# =====================================================================================================================
+# AMAZON DYNAMODB — 5 bảng on-demand (review 2026-11-05)
+#  - Mã hoá: AWS owned key (mặc định, miễn phí) đúng Quyết định 6 / Phương án A.
+#  - deletion_protection: tắt ở dev để script nuke xoá được; bật (true) khi demo/"prod".
+# =====================================================================================================================
+
 # 1. Orders Table with Global Secondary Index for real-time status queries
 resource "aws_dynamodb_table" "orders" {
   name         = "${var.project_name}-orders-${var.environment}"
@@ -32,9 +38,9 @@ resource "aws_dynamodb_table" "orders" {
     enabled = true
   }
 
-  server_side_encryption {
-    enabled = true
-  }
+  # Không khai báo server_side_encryption => DynamoDB dùng AWS owned key (miễn phí, không gọi KMS).
+  # (Bản cũ ghi enabled = true => thực chất là AWS managed key aws/dynamodb, khác với Quyết định 6.)
+  deletion_protection_enabled = var.deletion_protection
 
   tags = {
     Name        = "${var.project_name}-orders-${var.environment}"
@@ -64,9 +70,9 @@ resource "aws_dynamodb_table" "menu_items" {
     enabled = true
   }
 
-  server_side_encryption {
-    enabled = true
-  }
+  # Không khai báo server_side_encryption => DynamoDB dùng AWS owned key (miễn phí, không gọi KMS).
+  # (Bản cũ ghi enabled = true => thực chất là AWS managed key aws/dynamodb, khác với Quyết định 6.)
+  deletion_protection_enabled = var.deletion_protection
 
   tags = {
     Name        = "${var.project_name}-menu-items-${var.environment}"
@@ -96,9 +102,9 @@ resource "aws_dynamodb_table" "inventory" {
     enabled = true
   }
 
-  server_side_encryption {
-    enabled = true
-  }
+  # Không khai báo server_side_encryption => DynamoDB dùng AWS owned key (miễn phí, không gọi KMS).
+  # (Bản cũ ghi enabled = true => thực chất là AWS managed key aws/dynamodb, khác với Quyết định 6.)
+  deletion_protection_enabled = var.deletion_protection
 
   tags = {
     Name        = "${var.project_name}-inventory-${var.environment}"
@@ -128,9 +134,9 @@ resource "aws_dynamodb_table" "daily_finance" {
     enabled = true
   }
 
-  server_side_encryption {
-    enabled = true
-  }
+  # Không khai báo server_side_encryption => DynamoDB dùng AWS owned key (miễn phí, không gọi KMS).
+  # (Bản cũ ghi enabled = true => thực chất là AWS managed key aws/dynamodb, khác với Quyết định 6.)
+  deletion_protection_enabled = var.deletion_protection
 
   tags = {
     Name        = "${var.project_name}-daily-finance-${var.environment}"
@@ -160,9 +166,9 @@ resource "aws_dynamodb_table" "audit_logs" {
     enabled = true
   }
 
-  server_side_encryption {
-    enabled = true
-  }
+  # Không khai báo server_side_encryption => DynamoDB dùng AWS owned key (miễn phí, không gọi KMS).
+  # (Bản cũ ghi enabled = true => thực chất là AWS managed key aws/dynamodb, khác với Quyết định 6.)
+  deletion_protection_enabled = var.deletion_protection
 
   tags = {
     Name        = "${var.project_name}-audit-logs-${var.environment}"

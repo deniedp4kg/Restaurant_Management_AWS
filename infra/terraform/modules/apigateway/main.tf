@@ -65,7 +65,7 @@ resource "aws_api_gateway_integration_response" "health_integration_200" {
   status_code = aws_api_gateway_method_response.health_200.status_code
 
   response_parameters = {
-    "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+    "method.response.header.Access-Control-Allow-Origin"  = "'${var.cors_allow_origin}'"
     "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
     "method.response.header.Access-Control-Allow-Methods" = "'GET,OPTIONS'"
   }
@@ -83,7 +83,7 @@ resource "aws_api_gateway_gateway_response" "cors_4xx" {
   response_type = "DEFAULT_4XX"
 
   response_parameters = {
-    "gatewayresponse.header.Access-Control-Allow-Origin"  = "'*'"
+    "gatewayresponse.header.Access-Control-Allow-Origin"  = "'${var.cors_allow_origin}'"
     "gatewayresponse.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
     "gatewayresponse.header.Access-Control-Allow-Methods" = "'GET,POST,PUT,DELETE,PATCH,OPTIONS'"
   }
@@ -94,7 +94,7 @@ resource "aws_api_gateway_gateway_response" "cors_5xx" {
   response_type = "DEFAULT_5XX"
 
   response_parameters = {
-    "gatewayresponse.header.Access-Control-Allow-Origin"  = "'*'"
+    "gatewayresponse.header.Access-Control-Allow-Origin"  = "'${var.cors_allow_origin}'"
     "gatewayresponse.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
     "gatewayresponse.header.Access-Control-Allow-Methods" = "'GET,POST,PUT,DELETE,PATCH,OPTIONS'"
   }
@@ -127,6 +127,28 @@ resource "aws_api_gateway_stage" "dev" {
   rest_api_id   = aws_api_gateway_rest_api.main.id
   stage_name    = var.environment
 
+  # Access log dạng JSON (ai gọi, IP, status, độ trễ) — phục vụ rubric "metrics & logs" và điều tra pentest.
+  dynamic "access_log_settings" {
+    for_each = var.enable_access_logs ? [1] : []
+    content {
+      destination_arn = aws_cloudwatch_log_group.api_access[0].arn
+      format = jsonencode({
+        requestId      = "$context.requestId"
+        ip             = "$context.identity.sourceIp"
+        user           = "$context.authorizer.claims.cognito:username"
+        requestTime    = "$context.requestTime"
+        httpMethod     = "$context.httpMethod"
+        resourcePath   = "$context.resourcePath"
+        status         = "$context.status"
+        latencyMs      = "$context.responseLatency"
+        wafResponse    = "$context.wafResponseCode"
+        authorizeError = "$context.authorizer.error"
+      })
+    }
+  }
+
+  depends_on = [aws_api_gateway_account.this]
+
   tags = {
     Name        = "${var.project_name}-api-stage-${var.environment}"
     Environment = var.environment
@@ -145,4 +167,40 @@ resource "aws_api_gateway_method_settings" "throttling" {
     data_trace_enabled     = false
     metrics_enabled        = true
   }
+}
+
+# =================================================================================================
+# 6. ACCESS LOGGING (TÙY CHỌN, enable_access_logs) — cần IAM role cấp tài khoản cho API Gateway
+# =================================================================================================
+resource "aws_cloudwatch_log_group" "api_access" {
+  count             = var.enable_access_logs ? 1 : 0
+  name              = "/aws/apigateway/${var.project_name}-${var.environment}/access"
+  retention_in_days = var.log_retention_days
+}
+
+resource "aws_iam_role" "apigw_cloudwatch" {
+  count = var.enable_access_logs ? 1 : 0
+  name  = "${var.project_name}-apigw-cloudwatch-${var.environment}"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "apigateway.amazonaws.com" }
+      Action    = "sts:AssumeRole"
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "apigw_cloudwatch" {
+  count      = var.enable_access_logs ? 1 : 0
+  role       = aws_iam_role.apigw_cloudwatch[0].name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+}
+
+# Thiết lập cấp TÀI KHOẢN + REGION (singleton). Destroy không xoá setting này, chỉ bỏ quản lý.
+resource "aws_api_gateway_account" "this" {
+  count               = var.enable_access_logs ? 1 : 0
+  cloudwatch_role_arn = aws_iam_role.apigw_cloudwatch[0].arn
+  depends_on          = [aws_iam_role_policy_attachment.apigw_cloudwatch]
 }
