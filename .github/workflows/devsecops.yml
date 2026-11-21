@@ -139,7 +139,11 @@ jobs:
         run: |
           if [ -f "frontend/package.json" ]; then
             cd frontend
-            npm ci
+            if [ -f "package-lock.json" ]; then
+              npm ci
+            else
+              npm install
+            fi
             npm audit --audit-level=critical
             npm run build
           else
