@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#a34925">
+  <title>Kho · SecureTable</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Phudu:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/config.js"></script>
+  <script defer src="/auth.js"></script>
+  <script defer src="/ui.js"></script>
+  <script defer src="/shell.js"></script>
+  <script defer src="/inventory.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="page" id="main">
+    <div class="page-head">
+      <div>
+        <h1>Kho nguyên liệu</h1>
+        <p class="lede" id="inv-lede">Đang tải kho…</p>
+      </div>
+      <div class="tools">
+        <span class="updated" id="inv-updated"></span>
+        <button class="btn btn-quiet" type="button" id="inv-reload">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-refresh"/></svg>
+          <span class="btn-label">Tải lại</span>
+        </button>
+      </div>
+    </div>
+    <div id="inv-status" hidden></div>
+
+    <div class="tabs" role="tablist" aria-label="Công việc kho" id="inv-tabs">
+      <button class="tab" role="tab" id="tab-stock" data-tab="ton-kho" aria-controls="panel-stock" aria-selected="true">Tồn kho</button>
+      <button class="tab" role="tab" id="tab-receive" data-tab="nhap-hang" aria-controls="panel-receive" aria-selected="false">Nhập hàng</button>
+      <button class="tab" role="tab" id="tab-receipts" data-tab="phieu-nhap" aria-controls="panel-receipts" aria-selected="false">Phiếu nhập</button>
+      <button class="tab" role="tab" id="tab-count" data-tab="kiem-ke" aria-controls="panel-count" aria-selected="false">Kiểm kê cuối ngày</button>
+    </div>
+
+    <!-- Tồn kho -->
+    <section role="tabpanel" id="panel-stock" aria-labelledby="tab-stock" tabindex="0">
+      <div class="inv-toolbar">
+        <label class="sr-only" for="stock-search">Tìm nguyên liệu</label>
+        <input class="input" id="stock-search" type="search" placeholder="Tìm theo tên hoặc mã…" autocomplete="off">
+        <div class="filter-chips" role="group" aria-label="Lọc theo tình trạng">
+          <button class="chip" type="button" data-stock="all" aria-pressed="true">Tất cả</button>
+          <button class="chip" type="button" data-stock="LOW" aria-pressed="false">Sắp hết</button>
+          <button class="chip" type="button" data-stock="OUT_OF_STOCK" aria-pressed="false">Đã hết</button>
+        </div>
+      </div>
+      <div class="sheet">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Nguyên liệu</th><th>Tình trạng</th><th class="r">Tồn sổ</th><th class="r">Đang giữ cho món</th><th class="r">Còn dùng được</th><th class="r">Giá nhập gần nhất</th><th><span class="sr-only">Thao tác</span></th></tr></thead>
+            <tbody id="stock-rows"><tr><td colspan="7" class="loading-row">Đang tải…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <button class="btn btn-quiet" type="button" id="stock-more" hidden style="margin-top:14px">Xem thêm nguyên liệu</button>
+    </section>
+
+    <!-- Nhập hàng -->
+    <section role="tabpanel" id="panel-receive" aria-labelledby="tab-receive" tabindex="0" hidden>
+      <form class="sheet sheet-pad" id="receipt-form" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>Nhà cung cấp</span><input class="input" id="supplier" maxlength="100" placeholder="Ví dụ: Vựa thịt Hải Nam" required></label>
+          <label class="field"><span>Ghi chú (không bắt buộc)</span><input class="input" id="receipt-note" maxlength="300" placeholder="Ví dụ: Nhập sáng"></label>
+        </div>
+        <h2 style="margin:26px 0 4px">Hàng nhập</h2>
+        <div class="receipt-lines" id="receipt-lines"></div>
+        <button class="btn btn-ghost" type="button" id="add-line" style="margin-top:10px">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg><span class="btn-label">Thêm dòng</span>
+        </button>
+        <div id="receive-warn" hidden style="margin-top:14px"></div>
+        <div id="receive-msg" hidden style="margin-top:14px"></div>
+        <div class="form-foot">
+          <div class="grand"><span>Tổng tiền nhập</span><b id="grand-total">0 ₫</b></div>
+          <button class="btn btn-lg" type="submit" id="receipt-send"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><span class="btn-label">Nhập kho</span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Phiếu nhập -->
+    <section role="tabpanel" id="panel-receipts" aria-labelledby="tab-receipts" tabindex="0" hidden>
+      <div class="sheet sheet-pad">
+        <div id="receipt-list"><p class="loading-row">Đang tải…</p></div>
+        <button class="btn btn-quiet" type="button" id="receipts-more" hidden style="margin-top:14px">Xem thêm phiếu nhập</button>
+      </div>
+    </section>
+
+    <!-- Kiểm kê -->
+    <section role="tabpanel" id="panel-count" aria-labelledby="tab-count" tabindex="0" hidden>
+      <div class="split">
+        <div class="sheet sheet-pad">
+          <div class="section-head">
+            <h2>Đếm thực tế</h2>
+            <button class="btn btn-quiet btn-sm" type="button" id="count-refresh"><svg class="icon icon-sm" aria-hidden="true"><use href="/icons.svg#i-refresh"/></svg><span class="btn-label">Lấy tồn mới nhất</span></button>
+          </div>
+          <div id="count-status" hidden></div>
+          <form id="count-form" novalidate>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Nguyên liệu</th><th class="r">Tồn sổ</th><th>Đếm được</th></tr></thead>
+                <tbody id="count-rows"><tr><td colspan="3" class="loading-row">Đang tải…</td></tr></tbody>
+              </table>
+            </div>
+            <label class="field" style="margin-top:16px"><span>Ghi chú (không bắt buộc)</span><input class="input" id="count-note" maxlength="300" placeholder="Ví dụ: Đếm sau khi đóng hết bàn"></label>
+            <div class="form-foot">
+              <span class="muted small" id="count-progress"></span>
+              <button class="btn" type="submit" id="count-preview" disabled><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scale"/></svg><span class="btn-label">Xem chênh lệch</span></button>
+            </div>
+          </form>
+          <div id="count-result" hidden style="margin-top:22px"></div>
+        </div>
+        <aside class="sheet sheet-pad">
+          <div class="section-head"><h2>Các lần kiểm kê</h2></div>
+          <div id="count-history"><p class="loading-row">Đang tải…</p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dlg dlg-wide" id="corr-dlg" aria-labelledby="corr-title">
+    <form id="corr-form" novalidate>
+      <div class="dlg-head">
+        <h2 id="corr-title">Điều chỉnh phiếu nhập</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-x"/></svg></button>
+      </div>
+      <div class="dlg-body">
+        <p class="muted" id="corr-context"></p>
+        <div id="corr-lines"></div>
+        <label class="field" style="margin-top:14px"><span>Lý do điều chỉnh</span>
+          <textarea class="textarea" id="corr-reason" maxlength="300" minlength="5" rows="2" placeholder="Ví dụ: Nhập dư 2 kg thịt bò, trả lại nhà cung cấp"></textarea>
+        </label>
+        <div id="corr-err" hidden></div>
+        <div id="corr-history" style="margin-top:18px"></div>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn btn-quiet" type="button" data-close>Quay lại</button>
+        <button class="btn" type="submit" id="corr-send"><span class="btn-label">Lưu điều chỉnh</span></button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

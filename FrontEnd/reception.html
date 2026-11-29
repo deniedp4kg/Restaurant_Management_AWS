@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#a34925">
+  <title>Lễ tân · SecureTable</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Phudu:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/config.js"></script>
+  <script defer src="/auth.js"></script>
+  <script defer src="/ui.js"></script>
+  <script defer src="/shell.js"></script>
+  <script defer src="/reception.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="page" id="main">
+    <div class="page-head">
+      <div>
+        <h1>Bàn &amp; hóa đơn</h1>
+        <p class="lede" id="r-lede">Đang tải sơ đồ bàn…</p>
+      </div>
+      <div class="tools">
+        <span class="updated" id="r-updated"></span>
+        <button class="btn btn-quiet" type="button" id="r-manual">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg>
+          <span class="btn-label">Mở bàn theo mã</span>
+        </button>
+        <button class="btn btn-quiet" type="button" id="r-reload">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-refresh"/></svg>
+          <span class="btn-label">Tải lại</span>
+        </button>
+      </div>
+    </div>
+    <div id="r-status" hidden></div>
+
+    <div class="r-layout">
+      <section aria-labelledby="floor-title">
+        <div class="section-head">
+          <h2 id="floor-title">Sơ đồ bàn</h2>
+          <div class="r-legend" aria-hidden="true">
+            <span><i style="border:1.5px dashed var(--ok)"></i>Trống</span>
+            <span><i style="background:var(--clay)"></i>Có khách</span>
+            <span><i style="background:var(--warn-wash);border:1.5px solid var(--warn)"></i>Đang đóng</span>
+          </div>
+        </div>
+        <div class="floor" id="floor"></div>
+      </section>
+
+      <aside class="r-side">
+        <section class="slip sheet-pad" id="bill-panel" aria-live="polite" hidden></section>
+        <section class="sheet sheet-pad" aria-labelledby="bills-title">
+          <div class="section-head" style="margin-bottom:6px">
+            <h2 id="bills-title">Hóa đơn gần đây</h2>
+          </div>
+          <div class="filter-chips" role="group" aria-label="Lọc hóa đơn">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button class="chip" type="button" data-filter="open" aria-pressed="false">Đang mở</button>
+            <button class="chip" type="button" data-filter="closed" aria-pressed="false">Đã đóng</button>
+          </div>
+          <div class="bill-list" id="bill-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="dlg" id="open-dlg" aria-labelledby="open-title">
+    <form id="open-form" novalidate>
+      <div class="dlg-head">
+        <h2 id="open-title">Mở bàn</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="Đóng">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="dlg-body">
+        <div class="form-grid">
+          <label class="field"><span>Mã bàn</span>
+            <input class="input" id="open-table" type="text" maxlength="31" autocomplete="off" placeholder="T01" pattern="T[A-Za-z0-9_-]{1,30}" required>
+          </label>
+          <div class="field"><span id="guests-label">Số khách</span>
+            <div class="stepper" style="justify-self:start">
+              <button class="btn btn-quiet" type="button" id="guests-dec" aria-label="Bớt một khách"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-minus"/></svg></button>
+              <output id="guests-out" aria-labelledby="guests-label">2</output>
+              <button class="btn" type="button" id="guests-inc" aria-label="Thêm một khách"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div id="open-err" hidden></div>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn btn-quiet" type="button" data-close>Quay lại</button>
+        <button class="btn" type="submit" id="open-send"><span class="btn-label">Mở bàn</span></button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
