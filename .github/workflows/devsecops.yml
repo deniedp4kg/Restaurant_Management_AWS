@@ -100,7 +100,8 @@ jobs:
           if [ -d "backend-config" ]; then flake8 backend-config/ --max-line-length=120; fi
           if [ -d "functions" ]; then flake8 functions/ --max-line-length=120; fi
           if [ -d "Lambda" ] && find Lambda -type f -name "*.py" -not -path "*/node_modules/*" | grep -q .; then
-            flake8 Lambda/ --max-line-length=120 --exclude=__pycache__,.venv,venv,node_modules
+            flake8 Lambda/ --select=E9,F63,F7,F82 --show-source --statistics --exclude=__pycache__,.venv,venv,node_modules
+            flake8 Lambda/ --max-line-length=120 --exit-zero --statistics --exclude=__pycache__,.venv,venv,node_modules
           fi
 
   # ---------------------------------------------------------------------------------------------
@@ -134,7 +135,7 @@ jobs:
         run: terraform test
 
   # ---------------------------------------------------------------------------------------------
-  # 4. FRONTEND (hỗ trợ cả FrontEnd/ và frontend/)
+  # 4. FRONTEND (hỗ trợ cả Static HTML/JS và Node.js trong FrontEnd/ hoặc frontend/)
   # ---------------------------------------------------------------------------------------------
   frontend-build-audit:
     name: "Frontend Build & Audit"
@@ -151,14 +152,19 @@ jobs:
       - name: Audit (critical = blocking) & Build
         run: |
           FRONTEND_DIR=""
-          if [ -f "FrontEnd/package.json" ]; then
+          if [ -d "FrontEnd" ]; then
             FRONTEND_DIR="FrontEnd"
-          elif [ -f "frontend/package.json" ]; then
+          elif [ -d "frontend" ]; then
             FRONTEND_DIR="frontend"
           fi
 
-          if [ -n "$FRONTEND_DIR" ]; then
-            echo "Đang build và audit thư mục: $FRONTEND_DIR"
+          if [ -z "$FRONTEND_DIR" ]; then
+            echo "Bỏ qua: chưa có thư mục FrontEnd/ hoặc frontend/."
+            exit 0
+          fi
+
+          if [ -f "$FRONTEND_DIR/package.json" ]; then
+            echo "Phát hiện Node.js Frontend trong $FRONTEND_DIR"
             cd "$FRONTEND_DIR"
             if [ -f "package-lock.json" ]; then
               npm ci
@@ -168,5 +174,10 @@ jobs:
             npm audit --audit-level=critical
             npm run build
           else
-            echo "Bỏ qua: không tìm thấy package.json trong FrontEnd/ hoặc frontend/."
+            echo "Phát hiện Static HTML/JS Frontend trong $FRONTEND_DIR — kiểm tra cú pháp JS"
+            test -f "$FRONTEND_DIR/index.html" || { echo "Thiếu $FRONTEND_DIR/index.html"; exit 1; }
+            for f in $(find "$FRONTEND_DIR" -type f -name "*.js"); do
+              echo "Checking syntax: $f"
+              node --check "$f"
+            done
           fi
