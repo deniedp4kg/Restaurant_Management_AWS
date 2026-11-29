@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a34925">
+  <title>Đăng nhập nhân viên · SecureTable</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Phudu:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/config.js"></script>
+  <script defer src="/auth.js"></script>
+  <script defer src="/ui.js"></script>
+  <script defer src="/login.js"></script>
+</head>
+<body>
+  <div class="auth">
+    <header class="auth-band">
+      <div class="topbar-in">
+        <span class="brand" aria-label="SecureTable">
+          <svg class="icon" viewBox="0 0 40 40" style="stroke-width:2.4" aria-hidden="true"><use href="/icons.svg#i-mark"/></svg>
+          <b>SecureTable</b>
+        </span>
+      </div>
+    </header>
+    <main class="auth-main">
+      <div class="auth-art" aria-hidden="true">
+        <svg class="art" viewBox="0 0 160 120"><use href="/icons.svg#art-bowl"/></svg>
+      </div>
+      <section class="sheet auth-card" aria-labelledby="login-title">
+        <h1 id="login-title">Đăng nhập nhân viên</h1>
+        <p class="lede">Dùng tài khoản nhà hàng cấp cho bạn. Đăng nhập xong, bạn vào thẳng màn hình làm việc của mình.</p>
+        <button class="btn btn-lg btn-block" id="login-btn" type="button">
+          <span class="btn-label">Đăng nhập</span>
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow"/></svg>
+        </button>
+        <div id="status" hidden></div>
+        <p class="auth-foot">Khách gọi món: quét mã QR trên bàn.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
