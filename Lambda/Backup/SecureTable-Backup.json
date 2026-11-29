@@ -1,0 +1,40 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DescribeAndExportOnlySecureTableTables",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:DescribeContinuousBackups",
+        "dynamodb:ExportTableToPointInTime"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-Bills",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-Orders",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-OrderItems",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-Ingredients",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-InventoryReceipts",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-InventoryCorrections",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-InventoryMovements",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-FinanceLedger",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-InventoryCounts",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-AuditLogs",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-Tables",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-MenuItems",
+        "arn:aws:dynamodb:ap-southeast-1:<YOUR_ACCOUNT_ID>:table/SecureTable-ReceiptCorrectionState"
+      ]
+    },
+    {
+      "Sid": "ExportDataToBackupBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutObjectAcl",
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": "arn:aws:s3:::<YOUR_BACKUP_BUCKET>/securetable/weekly/*"
+    }
+  ]
+}

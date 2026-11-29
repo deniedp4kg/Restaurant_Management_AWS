@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#a34925">
+  <title>Nhật ký · SecureTable</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Phudu:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/config.js"></script>
+  <script defer src="/auth.js"></script>
+  <script defer src="/ui.js"></script>
+  <script defer src="/shell.js"></script>
+  <script defer src="/audit.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="page" id="main">
+    <div class="page-head">
+      <div>
+        <h1>Nhật ký thao tác</h1>
+        <p class="lede" id="a-lede">Đang tải nhật ký…</p>
+      </div>
+      <div class="tools"><span class="updated" id="a-updated"></span></div>
+    </div>
+
+    <form class="sheet sheet-pad" id="a-form" novalidate style="margin-bottom:22px" aria-label="Lọc nhật ký">
+      <div class="a-filters">
+        <label class="field"><span>Từ ngày</span><input class="input" type="date" id="from-date" required></label>
+        <label class="field"><span>Đến ngày</span><input class="input" type="date" id="to-date" required></label>
+        <label class="field"><span>Hành động</span>
+          <select class="select" id="action-filter">
+            <option value="">Tất cả</option>
+            <option value="BILL_CLOSED_PAID">Đóng hóa đơn · đã thu</option>
+            <option value="BILL_CLOSED_UNPAID">Đóng hóa đơn · chưa thu</option>
+            <option value="BILL_CLOSED_EMPTY">Đóng hóa đơn · bỏ trống</option>
+            <option value="AUTO_COMPLETED_ON_CLOSE">Tự tính món khi đóng</option>
+            <option value="KITCHEN_ITEM_COMPLETED">Bếp xong món</option>
+            <option value="KITCHEN_ITEM_REJECTED">Bếp từ chối món</option>
+            <option value="INGREDIENT_MARKED_OUT">Báo hết nguyên liệu</option>
+            <option value="INVENTORY_RECEIPT_CONFIRMED">Nhập kho</option>
+            <option value="INVENTORY_RECEIPT_CORRECTED">Điều chỉnh phiếu nhập</option>
+            <option value="STOCK_COUNT_CONFIRMED">Chốt kiểm kê</option>
+          </select>
+        </label>
+        <label class="field"><span>Nhân viên (mã)</span><input class="input" id="actor-filter" maxlength="100" placeholder="Mã nhân viên"></label>
+        <label class="field"><span>Đối tượng</span><input class="input" id="resource-filter" maxlength="100" placeholder="Mã hóa đơn, bàn…"></label>
+        <div style="display:flex;gap:8px">
+          <button class="btn" type="submit" id="a-search"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-search"/></svg><span class="btn-label">Lọc</span></button>
+          <button class="btn btn-quiet" type="button" id="a-reset"><span class="btn-label">Bỏ lọc</span></button>
+        </div>
+      </div>
+      <div id="a-status" hidden style="margin-top:14px"></div>
+    </form>
+
+    <section class="sheet a-summary" id="a-summary" aria-label="Tổng quan"></section>
+
+    <section class="sheet sheet-pad" style="margin-top:22px" aria-labelledby="days-title">
+      <div class="section-head"><h2 id="days-title">Số thao tác mỗi ngày</h2></div>
+      <div class="chart-box" id="a-chart"></div>
+    </section>
+
+    <section class="sheet sheet-pad" style="margin-top:22px" aria-labelledby="log-title">
+      <div class="section-head">
+        <h2 id="log-title">Chi tiết</h2>
+        <span class="small muted" id="a-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Thời gian</th><th>Hành động</th><th>Vai trò</th><th>Nhân viên</th><th>Đối tượng</th><th><span class="sr-only">Xem</span></th></tr></thead>
+          <tbody id="a-rows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span class="small muted" id="a-page"></span>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-quiet btn-sm" type="button" id="a-prev"><svg class="icon icon-sm" aria-hidden="true"><use href="/icons.svg#i-left"/></svg><span class="btn-label">Trang trước</span></button>
+          <button class="btn btn-quiet btn-sm" type="button" id="a-next"><span class="btn-label">Trang sau</span><svg class="icon icon-sm" aria-hidden="true"><use href="/icons.svg#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dlg dlg-wide" id="a-dlg" aria-labelledby="a-dlg-title">
+    <div class="dlg-head">
+      <h2 id="a-dlg-title">Chi tiết thao tác</h2>
+      <button class="btn btn-ghost btn-icon" type="button" id="a-dlg-x" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-x"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <dl class="kv" id="a-dlg-kv"></dl>
+      <pre class="json" id="a-dlg-json"></pre>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-quiet" type="button" id="a-dlg-close">Đóng</button></div>
+  </dialog>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
