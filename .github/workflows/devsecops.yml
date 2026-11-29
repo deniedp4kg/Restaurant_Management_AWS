@@ -77,18 +77,31 @@ jobs:
 
       - name: Unit tests (pytest)
         run: |
-          python -m pytest -q backend-config
+          if [ -d "backend-config" ]; then python -m pytest -q backend-config; fi
           if [ -d "functions" ]; then python -m pytest -q functions; fi
+          if [ -d "Lambda" ]; then
+            if find Lambda -type f \( -name "test_*.py" -o -name "*_test.py" \) -not -path "*/node_modules/*" | grep -q .; then
+              python -m pytest -q Lambda
+            else
+              echo "Bỏ qua pytest: chưa có file test trong Lambda/."
+            fi
+          fi
 
       - name: Bandit (medium+ severity, blocking)
         run: |
-          bandit -r backend-config/rbac_decorator.py -ll
+          if [ -f "backend-config/rbac_decorator.py" ]; then bandit -r backend-config/rbac_decorator.py -ll; fi
           if [ -d "functions" ]; then bandit -r functions/ -ll -x '*/tests/*'; fi
+          if [ -d "Lambda" ] && find Lambda -type f -name "*.py" -not -path "*/node_modules/*" | grep -q .; then
+            bandit -r Lambda/ -ll -x '*/tests/*,*/.venv/*,*/venv/*,*/__pycache__/*,*/node_modules/*'
+          fi
 
       - name: Flake8 (blocking)
         run: |
-          flake8 backend-config/rbac_decorator.py backend-config/test_rbac_decorator.py --max-line-length=120
+          if [ -d "backend-config" ]; then flake8 backend-config/ --max-line-length=120; fi
           if [ -d "functions" ]; then flake8 functions/ --max-line-length=120; fi
+          if [ -d "Lambda" ] && find Lambda -type f -name "*.py" -not -path "*/node_modules/*" | grep -q .; then
+            flake8 Lambda/ --max-line-length=120 --exclude=__pycache__,.venv,venv,node_modules
+          fi
 
   # ---------------------------------------------------------------------------------------------
   # 3. TERRAFORM: fmt + validate + test (mock provider, không cần tài khoản AWS)
@@ -121,7 +134,7 @@ jobs:
         run: terraform test
 
   # ---------------------------------------------------------------------------------------------
-  # 4. FRONTEND (khi Nga commit frontend/)
+  # 4. FRONTEND (hỗ trợ cả FrontEnd/ và frontend/)
   # ---------------------------------------------------------------------------------------------
   frontend-build-audit:
     name: "Frontend Build & Audit"
@@ -137,8 +150,16 @@ jobs:
 
       - name: Audit (critical = blocking) & Build
         run: |
-          if [ -f "frontend/package.json" ]; then
-            cd frontend
+          FRONTEND_DIR=""
+          if [ -f "FrontEnd/package.json" ]; then
+            FRONTEND_DIR="FrontEnd"
+          elif [ -f "frontend/package.json" ]; then
+            FRONTEND_DIR="frontend"
+          fi
+
+          if [ -n "$FRONTEND_DIR" ]; then
+            echo "Đang build và audit thư mục: $FRONTEND_DIR"
+            cd "$FRONTEND_DIR"
             if [ -f "package-lock.json" ]; then
               npm ci
             else
@@ -147,5 +168,5 @@ jobs:
             npm audit --audit-level=critical
             npm run build
           else
-            echo "Bỏ qua: frontend/package.json chưa có."
+            echo "Bỏ qua: không tìm thấy package.json trong FrontEnd/ hoặc frontend/."
           fi
